@@ -252,6 +252,10 @@ img, video { max-width: 100%; display: block; }
 .media-item .pdf-dl:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Lightbox */
+.lightbox[hidden] {
+  display: none;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
