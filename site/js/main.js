@@ -65,10 +65,26 @@
     if (e.target === lightbox) closeLightbox();
   });
 
+  // ---------- Bento sizing ----------
+  // A repeating cadence of tile sizes so each collection reads as a mix of a
+  // few big anchor shots among smaller supporting ones, not a uniform grid.
+  const SIZE_PATTERN = ["lg", "sm", "sm", "wide", "sm", "tall", "sm", "sm", "lg", "sm", "sm", "wide", "sm"];
+
+  function hashOffset(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % SIZE_PATTERN.length;
+    return h;
+  }
+
+  function sizeClassFor(index, offset) {
+    const size = SIZE_PATTERN[(index + offset) % SIZE_PATTERN.length];
+    return size === "sm" ? "" : `size-${size}`;
+  }
+
   // ---------- Media tile ----------
-  function mediaItemEl(item, idx, itemsForLightbox) {
+  function mediaItemEl(item, idx, itemsForLightbox, sizeClass) {
     const div = document.createElement("div");
-    div.className = "media-item";
+    div.className = sizeClass ? `media-item ${sizeClass}` : "media-item";
 
     if (item.type === "video") {
       const v = document.createElement("video");
@@ -145,7 +161,11 @@
 
       const grid = document.createElement("div");
       grid.className = "media-grid";
-      group.items.forEach((item, i) => grid.appendChild(mediaItemEl(item, yearData.items.indexOf(item), yearData.items)));
+      const offset = hashOffset(group.collectionSlug);
+      group.items.forEach((item, i) => {
+        const globalIdx = yearData.items.indexOf(item);
+        grid.appendChild(mediaItemEl(item, globalIdx, yearData.items, sizeClassFor(i, offset)));
+      });
       block.appendChild(grid);
 
       section.appendChild(block);
