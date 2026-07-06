@@ -1,20 +1,31 @@
 (() => {
-  const timelineEl = document.getElementById("timeline");
-  const currentYearEl = document.getElementById("current-year");
-  const yearDots = document.getElementById("year-dots");
-  const prevBtn = document.getElementById("year-prev");
-  const nextBtn = document.getElementById("year-next");
-  const wordmarkLink = document.getElementById("wordmark-link");
+  const app = document.getElementById("app");
+  const NUM_TILES = 30;
 
-  const CATEGORY_TAG = {
-    lookbook: "Lookbook",
-    show: "Show",
-    process: "Process",
-    tech: "Tech Pack",
-  };
+  let allItems = []; // flat, sorted chronologically (oldest first) by the build script
 
-  let years = []; // [{year, items, collections}]
-  let panels = []; // DOM refs aligned with years
+  // ---------- Bento sizing (shared by the wall + the story page) ----------
+  const SIZE_PATTERN = ["lg", "sm", "sm", "wide", "sm", "tall", "sm", "sm", "lg", "sm", "sm", "wide", "sm"];
+
+  function hashOffset(str) {
+    let h = 0;
+    for (let i = 0; i < String(str).length; i++) h = (h * 31 + String(str).charCodeAt(i)) % SIZE_PATTERN.length;
+    return h;
+  }
+
+  function sizeClassFor(index, offset) {
+    const size = SIZE_PATTERN[(index + offset) % SIZE_PATTERN.length];
+    return size === "sm" ? "" : `size-${size}`;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
   // ---------- Lightbox ----------
   const lightbox = document.getElementById("lightbox");
@@ -64,28 +75,16 @@
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
 
-  // ---------- Bento sizing ----------
-  // A repeating cadence of tile sizes so each collection reads as a mix of a
-  // few big anchor shots among smaller supporting ones, not a uniform grid.
-  const SIZE_PATTERN = ["lg", "sm", "sm", "wide", "sm", "tall", "sm", "sm", "lg", "sm", "sm", "wide", "sm"];
-
-  function hashOffset(str) {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % SIZE_PATTERN.length;
-    return h;
-  }
-
-  function sizeClassFor(index, offset) {
-    const size = SIZE_PATTERN[(index + offset) % SIZE_PATTERN.length];
-    return size === "sm" ? "" : `size-${size}`;
-  }
-
-  // ---------- Media tile ----------
-  function mediaItemEl(item, idx, itemsForLightbox, sizeClass) {
-    const div = document.createElement("div");
-    div.className = sizeClass ? `media-item ${sizeClass}` : "media-item";
-
+  // ---------- Static tile (used on the story page) ----------
+  function fillMediaFace(faceEl, item) {
+    faceEl.innerHTML = "";
     if (item.type === "video") {
       const v = document.createElement("video");
       v.src = item.clip;
@@ -94,17 +93,17 @@
       v.loop = true;
       v.autoplay = true;
       v.playsInline = true;
-      div.appendChild(v);
+      faceEl.appendChild(v);
       const badge = document.createElement("span");
       badge.className = "play-badge";
       badge.textContent = "▶";
-      div.appendChild(badge);
+      faceEl.appendChild(badge);
     } else {
       const img = document.createElement("img");
       img.src = item.thumb;
       img.alt = item.alt || "";
       img.loading = "lazy";
-      div.appendChild(img);
+      faceEl.appendChild(img);
       if (item.type === "pdf" && item.file) {
         const link = document.createElement("a");
         link.className = "pdf-dl";
@@ -112,140 +111,204 @@
         link.textContent = "Download PDF";
         link.setAttribute("download", "");
         link.addEventListener("click", (e) => e.stopPropagation());
-        div.appendChild(link);
+        faceEl.appendChild(link);
       }
     }
+  }
 
+  function mediaItemEl(item, idx, itemsForLightbox, sizeClass) {
+    const div = document.createElement("div");
+    div.className = sizeClass ? `media-item ${sizeClass}` : "media-item";
+    fillMediaFace(div, item);
+    const cap = document.createElement("span");
+    cap.className = "item-caption";
+    cap.textContent = item.collectionTitle;
+    div.appendChild(cap);
     div.addEventListener("click", () => openLightbox(itemsForLightbox, idx));
     return div;
   }
 
-  // ---------- Build a year panel ----------
-  function buildYearPanel(yearData) {
-    const section = document.createElement("section");
-    section.className = "year-panel";
-    section.dataset.year = yearData.year;
+  // ---------- The Wall: bento grid of tiles that flip their own content ---------
+  function buildFlipTile(tileIndex) {
+    const axis = Math.random() < 0.5 ? "flip-x" : "flip-y";
+    const sizeClass = sizeClassFor(tileIndex, 0);
+    const tile = document.createElement("div");
+    tile.className = `flip-tile ${axis}${sizeClass ? " " + sizeClass : ""}`;
 
-    const headingRow = document.createElement("div");
-    headingRow.className = "year-heading-row";
-    const pieceCount = yearData.items.length;
-    headingRow.innerHTML = `
-      <h1>${yearData.year}</h1>
-      <span class="year-meta">${pieceCount} piece${pieceCount === 1 ? "" : "s"} &middot; ${yearData.collections.join(", ")}</span>
-    `;
-    section.appendChild(headingRow);
+    const inner = document.createElement("div");
+    inner.className = "flip-inner";
+    const front = document.createElement("div");
+    front.className = "flip-face flip-face-front";
+    const back = document.createElement("div");
+    back.className = "flip-face flip-face-back";
+    inner.append(front, back);
+    tile.appendChild(inner);
 
-    // group consecutive items by collection (already pre-grouped in the manifest)
-    const groups = [];
-    for (const item of yearData.items) {
-      const last = groups[groups.length - 1];
-      if (last && last.collectionSlug === item.collectionSlug) {
-        last.items.push(item);
+    let queue = shuffle(allItems);
+    let cursor = tileIndex % queue.length; // desync tiles from the start
+    let showingFront = true;
+    let timer = null;
+
+    function nextItem() {
+      const item = queue[cursor];
+      cursor++;
+      if (cursor >= queue.length) {
+        queue = shuffle(allItems);
+        cursor = 0;
+      }
+      return item;
+    }
+
+    function fillFace(faceEl, item) {
+      fillMediaFace(faceEl, item);
+      faceEl.dataset.itemIndex = String(allItems.indexOf(item));
+      const cap = document.createElement("span");
+      cap.className = "flip-caption";
+      cap.textContent = `${item.collectionTitle} · ${item.year}`;
+      faceEl.appendChild(cap);
+      return item;
+    }
+
+    function armTrigger(faceEl, item) {
+      clearTimeout(timer);
+      const video = faceEl.querySelector("video");
+      if (video) {
+        let fired = false;
+        const trigger = () => {
+          if (fired) return;
+          fired = true;
+          doFlip();
+        };
+        video.addEventListener("ended", trigger, { once: true });
+        video.play().catch(() => {
+          timer = setTimeout(trigger, 6000);
+        });
+        // safety net in case playback stalls or 'ended' never fires
+        timer = setTimeout(trigger, 20000);
       } else {
-        groups.push({ collectionSlug: item.collectionSlug, collectionTitle: item.collectionTitle, category: item.category, items: [item] });
+        const dwell = 4500 + Math.random() * 3000;
+        timer = setTimeout(doFlip, dwell);
       }
     }
 
-    for (const group of groups) {
-      const block = document.createElement("div");
-      block.className = "collection-block";
+    function doFlip() {
+      clearTimeout(timer);
+      const hiddenFace = showingFront ? back : front;
+      const staleVideo = hiddenFace.querySelector("video");
+      if (staleVideo) staleVideo.pause();
+      const item = fillFace(hiddenFace, nextItem());
+      tile.classList.toggle("flipped");
+      showingFront = !showingFront;
+      const onTransEnd = (e) => {
+        if (e.target !== inner) return;
+        inner.removeEventListener("transitionend", onTransEnd);
+        armTrigger(hiddenFace, item);
+      };
+      inner.addEventListener("transitionend", onTransEnd);
+    }
+
+    tile.addEventListener("click", () => {
+      const visibleFace = showingFront ? front : back;
+      const idx = Number(visibleFace.dataset.itemIndex);
+      openLightbox(allItems, idx);
+    });
+
+    const firstItem = fillFace(front, nextItem());
+    armTrigger(front, firstItem);
+
+    return tile;
+  }
+
+  function renderWall() {
+    app.innerHTML = "";
+    const intro = document.createElement("div");
+    intro.className = "page-intro";
+    intro.innerHTML = `
+      <h1>The Wall</h1>
+      <p>A living mix of every collection, show, and process shot — tiles flip to something new once a photo's had its moment or a clip finishes playing.</p>
+    `;
+    app.appendChild(intro);
+
+    const grid = document.createElement("div");
+    grid.className = "wall-grid";
+    for (let i = 0; i < NUM_TILES; i++) grid.appendChild(buildFlipTile(i));
+    app.appendChild(grid);
+
+    setActiveNav("/");
+  }
+
+  // ---------- My Story: single vertical chronological scroll ----------
+  function renderStory() {
+    app.innerHTML = "";
+    const intro = document.createElement("div");
+    intro.className = "page-intro";
+    intro.innerHTML = `
+      <h1>My Story</h1>
+      <p>Everything, in the order it actually happened — scroll down to move forward in time.</p>
+    `;
+    app.appendChild(intro);
+
+    const story = document.createElement("div");
+    story.className = "story";
+
+    const byYear = new Map();
+    for (const item of allItems) {
+      if (!byYear.has(item.year)) byYear.set(item.year, []);
+      byYear.get(item.year).push(item);
+    }
+    const years = [...byYear.keys()].sort((a, b) => a - b);
+
+    for (const year of years) {
+      const items = byYear.get(year);
+      const yearSection = document.createElement("section");
+      yearSection.className = "story-year";
 
       const heading = document.createElement("div");
-      heading.className = "collection-block-heading";
-      heading.innerHTML = `
-        <h2>${group.collectionTitle}</h2>
-        <span class="rule"></span>
-        <span class="tag">${CATEGORY_TAG[group.category] || ""}</span>
-      `;
-      block.appendChild(heading);
+      heading.className = "story-year-heading";
+      heading.innerHTML = `<h2>${year}</h2><span class="story-year-count">${items.length} piece${items.length === 1 ? "" : "s"}</span>`;
+      yearSection.appendChild(heading);
 
       const grid = document.createElement("div");
       grid.className = "media-grid";
-      const offset = hashOffset(group.collectionSlug);
-      group.items.forEach((item, i) => {
-        const globalIdx = yearData.items.indexOf(item);
-        grid.appendChild(mediaItemEl(item, globalIdx, yearData.items, sizeClassFor(i, offset)));
+      const offset = hashOffset(year);
+      items.forEach((item, i) => {
+        grid.appendChild(mediaItemEl(item, i, items, sizeClassFor(i, offset)));
       });
-      block.appendChild(grid);
+      yearSection.appendChild(grid);
 
-      section.appendChild(block);
+      story.appendChild(yearSection);
     }
 
-    return section;
+    app.appendChild(story);
+    setActiveNav("/story");
   }
 
-  // ---------- Year navigation chrome ----------
-  function goToPanelIndex(idx) {
-    if (idx < 0 || idx >= panels.length) return;
-    panels[idx].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-  }
-
-  function currentPanelIndex() {
-    const scrollLeft = timelineEl.scrollLeft;
-    const width = timelineEl.clientWidth || 1;
-    return Math.round(scrollLeft / width);
-  }
-
-  function updateChrome() {
-    const idx = Math.min(Math.max(currentPanelIndex(), 0), years.length - 1);
-    const y = years[idx];
-    if (y) currentYearEl.textContent = y.year;
-    yearDots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === idx));
-    prevBtn.disabled = idx <= 0;
-    nextBtn.disabled = idx >= years.length - 1;
-  }
-
-  function buildChrome() {
-    yearDots.innerHTML = "";
-    years.forEach((y, i) => {
-      const btn = document.createElement("button");
-      btn.textContent = y.year;
-      btn.addEventListener("click", () => goToPanelIndex(i));
-      yearDots.appendChild(btn);
-    });
-    prevBtn.addEventListener("click", () => goToPanelIndex(currentPanelIndex() - 1));
-    nextBtn.addEventListener("click", () => goToPanelIndex(currentPanelIndex() + 1));
-    wordmarkLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      goToPanelIndex(0);
+  function setActiveNav(route) {
+    document.querySelectorAll(".site-nav a").forEach((a) => {
+      a.classList.toggle("active", a.dataset.route === route);
     });
   }
 
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox.hidden) {
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-      return;
+  // ---------- Router ----------
+  function route() {
+    const hash = location.hash || "#/";
+    if (hash.startsWith("#/story")) {
+      renderStory();
+    } else {
+      renderWall();
     }
-    if (e.key === "ArrowLeft") goToPanelIndex(currentPanelIndex() - 1);
-    if (e.key === "ArrowRight") goToPanelIndex(currentPanelIndex() + 1);
-  });
+    window.scrollTo(0, 0);
+  }
 
-  let scrollTicking = false;
-  timelineEl.addEventListener("scroll", () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      updateChrome();
-      scrollTicking = false;
-    });
-  });
+  window.addEventListener("hashchange", route);
 
-  fetch("data/timeline.json")
+  fetch("data/media.json")
     .then((r) => r.json())
     .then((data) => {
-      years = data;
-      timelineEl.innerHTML = "";
-      panels = years.map((y) => {
-        const panel = buildYearPanel(y);
-        timelineEl.appendChild(panel);
-        return panel;
-      });
-      buildChrome();
-      updateChrome();
+      allItems = data;
+      route();
     })
     .catch((err) => {
-      timelineEl.innerHTML = `<p style="padding:6rem 2rem;color:#f88;">Couldn't load timeline.json — are you running this from a local server (not file://)? ${err}</p>`;
+      app.innerHTML = `<p style="padding:3rem 0;color:#f88;">Couldn't load media.json — are you running this from a local server (not file://)? ${err}</p>`;
     });
 })();

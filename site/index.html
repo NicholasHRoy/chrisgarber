@@ -9,17 +9,14 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="#" id="wordmark-link">CHRIS GARBER</a>
-    <p class="scroll-hint">Scroll to travel back through the work &rarr;</p>
-    <div class="current-year" id="current-year">2026</div>
+    <a class="wordmark" href="#/">CHRIS GARBER</a>
+    <nav class="site-nav">
+      <a href="#/" data-route="/">Wall</a>
+      <a href="#/story" data-route="/story">My Story</a>
+    </nav>
   </header>
 
-  <main id="timeline" class="timeline"></main>
-
-  <nav class="year-dots" id="year-dots" aria-label="Jump to year"></nav>
-
-  <button class="year-nav year-nav-prev" id="year-prev" aria-label="Newer year">&#8249;</button>
-  <button class="year-nav year-nav-next" id="year-next" aria-label="Older year">&#8250;</button>
+  <main id="app"></main>
 
   <div id="lightbox" class="lightbox" hidden>
     <button class="lightbox-close" aria-label="Close">&times;</button>

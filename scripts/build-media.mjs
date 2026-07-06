@@ -74,17 +74,16 @@ function slugifyBasename(filename) {
     .slice(0, 60) || "item";
 }
 
-function getYear(inputPath) {
+function getFileDate(inputPath) {
   try {
     const raw = execFileSync("mdls", ["-name", "kMDItemContentCreationDate", "-raw", inputPath]).toString().trim();
     const d = new Date(raw);
-    if (!isNaN(d.getTime()) && d.getFullYear() > 1990) return d.getFullYear();
+    if (!isNaN(d.getTime()) && d.getFullYear() > 1990) return d;
   } catch {
     // fall through
   }
   const stat = fs.statSync(inputPath);
-  const fallback = stat.birthtime && stat.birthtime.getTime() > 0 ? stat.birthtime : stat.mtime;
-  return fallback.getFullYear();
+  return stat.birthtime && stat.birthtime.getTime() > 0 ? stat.birthtime : stat.mtime;
 }
 
 function buildImage(inputPath, outDir, baseName) {
@@ -214,7 +213,9 @@ function main() {
           continue;
         }
         if (item) {
-          item.year = getYear(inputPath);
+          const fileDate = getFileDate(inputPath);
+          item.date = fileDate.toISOString();
+          item.year = fileDate.getFullYear();
           item.collectionSlug = col.slug;
           item.collectionTitle = col.title;
           item.category = col.category;
@@ -228,27 +229,13 @@ function main() {
     }
   }
 
-  const byYear = new Map();
-  for (const item of allItems) {
-    if (!byYear.has(item.year)) byYear.set(item.year, []);
-    byYear.get(item.year).push(item);
-  }
+  // flat, chronological (oldest first) — the client groups/shuffles as needed
+  // for the wall (random order) vs. the "My Story" timeline (by date).
+  allItems.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-  // within a year, keep collections grouped together rather than interleaved
-  const collectionOrder = COLLECTIONS.map((c) => c.slug);
-  for (const items of byYear.values()) {
-    items.sort((a, b) => collectionOrder.indexOf(a.collectionSlug) - collectionOrder.indexOf(b.collectionSlug));
-  }
-
-  const years = [...byYear.keys()].sort((a, b) => b - a);
-  const timeline = years.map((year) => ({
-    year,
-    items: byYear.get(year),
-    collections: [...new Set(byYear.get(year).map((i) => i.collectionTitle))],
-  }));
-
-  fs.writeFileSync(path.join(DATA_OUT, "timeline.json"), JSON.stringify(timeline, null, 2));
-  console.log(`\nWrote timeline manifest: ${years.length} years (${years[years.length - 1]}–${years[0]}), ${allItems.length} items.`);
+  fs.writeFileSync(path.join(DATA_OUT, "media.json"), JSON.stringify(allItems, null, 2));
+  const years = [...new Set(allItems.map((i) => i.year))].sort((a, b) => a - b);
+  console.log(`\nWrote media manifest: ${years[0]}–${years[years.length - 1]}, ${allItems.length} items.`);
 }
 
 main();
