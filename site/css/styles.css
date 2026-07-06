@@ -218,6 +218,26 @@ img, video { max-width: 100%; display: block; }
   text-transform: uppercase;
 }
 
+.story-note {
+  display: block;
+  width: 100%;
+  max-width: 70ch;
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  resize: none;
+  overflow: hidden;
+}
+
+.story-note::placeholder { color: var(--muted); }
+.story-note:focus { outline: none; border-color: var(--accent); }
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

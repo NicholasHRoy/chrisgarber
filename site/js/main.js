@@ -3,6 +3,9 @@
   const NUM_TILES = 30;
 
   let allItems = []; // flat, sorted chronologically (oldest first) by the build script
+  // Index into allItems currently visible on each wall tile, so tiles can avoid
+  // picking something already showing elsewhere on the wall.
+  let visibleIndexByTile = [];
 
   // ---------- Bento sizing (shared by the wall + the story page) ----------
   const SIZE_PATTERN = ["lg", "sm", "sm", "wide", "sm", "tall", "sm", "sm", "lg", "sm", "sm", "wide", "sm"];
@@ -149,7 +152,7 @@
     let showingFront = true;
     let timer = null;
 
-    function nextItem() {
+    function advance() {
       const item = queue[cursor];
       cursor++;
       if (cursor >= queue.length) {
@@ -157,6 +160,20 @@
         cursor = 0;
       }
       return item;
+    }
+
+    // Skip anything currently visible on this or any other tile, so the same
+    // photo never shows twice on the wall at once. The pool (150+) is much
+    // bigger than the tile count (30), so a free item is always found quickly.
+    function nextItem() {
+      const inUse = new Set(visibleIndexByTile.filter((v) => v !== -1));
+      let candidate = advance();
+      let attempts = 0;
+      while (inUse.has(allItems.indexOf(candidate)) && attempts < queue.length) {
+        candidate = advance();
+        attempts++;
+      }
+      return candidate;
     }
 
     function fillFace(faceEl, item) {
@@ -197,6 +214,7 @@
       const staleVideo = hiddenFace.querySelector("video");
       if (staleVideo) staleVideo.pause();
       const item = fillFace(hiddenFace, nextItem());
+      visibleIndexByTile[tileIndex] = allItems.indexOf(item);
       tile.classList.toggle("flipped");
       showingFront = !showingFront;
       const onTransEnd = (e) => {
@@ -214,6 +232,7 @@
     });
 
     const firstItem = fillFace(front, nextItem());
+    visibleIndexByTile[tileIndex] = allItems.indexOf(firstItem);
     armTrigger(front, firstItem);
 
     return tile;
@@ -221,6 +240,7 @@
 
   function renderWall() {
     app.innerHTML = "";
+    visibleIndexByTile = new Array(NUM_TILES).fill(-1);
     const intro = document.createElement("div");
     intro.className = "page-intro";
     intro.innerHTML = `
@@ -238,13 +258,36 @@
   }
 
   // ---------- My Story: single vertical chronological scroll ----------
+  function storyNoteKey(year) {
+    return `chrisgarber-story-note-${year}`;
+  }
+
+  function autoGrow(textarea) {
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }
+
+  function buildStoryNote(year) {
+    const textarea = document.createElement("textarea");
+    textarea.className = "story-note";
+    textarea.placeholder = `Write about ${year} — what you were working on, what changed, what mattered.`;
+    textarea.rows = 2;
+    textarea.value = localStorage.getItem(storyNoteKey(year)) || "";
+    textarea.addEventListener("input", () => {
+      localStorage.setItem(storyNoteKey(year), textarea.value);
+      autoGrow(textarea);
+    });
+    requestAnimationFrame(() => autoGrow(textarea));
+    return textarea;
+  }
+
   function renderStory() {
     app.innerHTML = "";
     const intro = document.createElement("div");
     intro.className = "page-intro";
     intro.innerHTML = `
       <h1>My Story</h1>
-      <p>Everything, in the order it actually happened — scroll down to move forward in time.</p>
+      <p>Everything, most recent first — scroll down to go further back in time.</p>
     `;
     app.appendChild(intro);
 
@@ -256,10 +299,10 @@
       if (!byYear.has(item.year)) byYear.set(item.year, []);
       byYear.get(item.year).push(item);
     }
-    const years = [...byYear.keys()].sort((a, b) => a - b);
+    const years = [...byYear.keys()].sort((a, b) => b - a);
 
     for (const year of years) {
-      const items = byYear.get(year);
+      const items = byYear.get(year).slice().reverse();
       const yearSection = document.createElement("section");
       yearSection.className = "story-year";
 
@@ -267,6 +310,8 @@
       heading.className = "story-year-heading";
       heading.innerHTML = `<h2>${year}</h2><span class="story-year-count">${items.length} piece${items.length === 1 ? "" : "s"}</span>`;
       yearSection.appendChild(heading);
+
+      yearSection.appendChild(buildStoryNote(year));
 
       const grid = document.createElement("div");
       grid.className = "media-grid";
