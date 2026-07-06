@@ -1,15 +1,11 @@
 (() => {
-  const app = document.getElementById("app");
-  const yearEl = document.getElementById("year");
-  yearEl.textContent = new Date().getFullYear();
+  const timelineEl = document.getElementById("timeline");
+  const currentYearEl = document.getElementById("current-year");
+  const yearDots = document.getElementById("year-dots");
+  const prevBtn = document.getElementById("year-prev");
+  const nextBtn = document.getElementById("year-next");
+  const wordmarkLink = document.getElementById("wordmark-link");
 
-  const CATEGORY_LABELS = {
-    lookbook: "Collections",
-    show: "Fashion Shows",
-    process: "Process",
-    tech: "Tech Packs",
-  };
-  const CATEGORY_ORDER = ["lookbook", "show", "process", "tech"];
   const CATEGORY_TAG = {
     lookbook: "Lookbook",
     show: "Show",
@@ -17,8 +13,8 @@
     tech: "Tech Pack",
   };
 
-  let collections = [];
-  let pendingScrollCategory = null;
+  let years = []; // [{year, items, collections}]
+  let panels = []; // DOM refs aligned with years
 
   // ---------- Lightbox ----------
   const lightbox = document.getElementById("lightbox");
@@ -50,13 +46,11 @@
     lbIndex = index;
     renderLightboxItem();
     lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     lightbox.hidden = true;
     lightboxStage.innerHTML = "";
-    document.body.style.overflow = "";
   }
 
   function stepLightbox(delta) {
@@ -70,29 +64,8 @@
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
-  document.addEventListener("keydown", (e) => {
-    if (lightbox.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") stepLightbox(-1);
-    if (e.key === "ArrowRight") stepLightbox(1);
-  });
 
-  // ---------- Rendering helpers ----------
-  function tileEl(col) {
-    const a = document.createElement("a");
-    a.className = "tile";
-    a.href = `#/collection/${col.slug}`;
-    a.innerHTML = `
-      <span class="tag">${CATEGORY_TAG[col.category] || ""}</span>
-      ${col.cover ? `<img src="${col.cover}" alt="${col.title}" loading="lazy" />` : ""}
-      <span class="tile-caption">
-        <span class="title">${col.title}</span>
-        <span class="count">${col.items.length} piece${col.items.length === 1 ? "" : "s"}</span>
-      </span>
-    `;
-    return a;
-  }
-
+  // ---------- Media tile ----------
   function mediaItemEl(item, idx, itemsForLightbox) {
     const div = document.createElement("div");
     div.className = "media-item";
@@ -131,108 +104,128 @@
     return div;
   }
 
-  // ---------- Views ----------
-  function renderHome() {
-    app.innerHTML = "";
+  // ---------- Build a year panel ----------
+  function buildYearPanel(yearData) {
+    const section = document.createElement("section");
+    section.className = "year-panel";
+    section.dataset.year = yearData.year;
 
-    const hero = document.createElement("section");
-    hero.className = "hero";
-    hero.innerHTML = `
-      <h1>Chris Garber</h1>
-      <p>Designer &amp; maker. Collections, runway shows, and the process behind them.</p>
+    const headingRow = document.createElement("div");
+    headingRow.className = "year-heading-row";
+    const pieceCount = yearData.items.length;
+    headingRow.innerHTML = `
+      <h1>${yearData.year}</h1>
+      <span class="year-meta">${pieceCount} piece${pieceCount === 1 ? "" : "s"} &middot; ${yearData.collections.join(", ")}</span>
     `;
-    app.appendChild(hero);
+    section.appendChild(headingRow);
 
-    for (const cat of CATEGORY_ORDER) {
-      const cols = collections.filter((c) => c.category === cat);
-      if (!cols.length) continue;
+    // group consecutive items by collection (already pre-grouped in the manifest)
+    const groups = [];
+    for (const item of yearData.items) {
+      const last = groups[groups.length - 1];
+      if (last && last.collectionSlug === item.collectionSlug) {
+        last.items.push(item);
+      } else {
+        groups.push({ collectionSlug: item.collectionSlug, collectionTitle: item.collectionTitle, category: item.category, items: [item] });
+      }
+    }
+
+    for (const group of groups) {
+      const block = document.createElement("div");
+      block.className = "collection-block";
 
       const heading = document.createElement("div");
-      heading.className = "section-heading";
-      heading.id = `sec-${cat}`;
-      heading.innerHTML = `<h2>${CATEGORY_LABELS[cat]}</h2><span class="rule"></span>`;
-      app.appendChild(heading);
+      heading.className = "collection-block-heading";
+      heading.innerHTML = `
+        <h2>${group.collectionTitle}</h2>
+        <span class="rule"></span>
+        <span class="tag">${CATEGORY_TAG[group.category] || ""}</span>
+      `;
+      block.appendChild(heading);
 
       const grid = document.createElement("div");
-      grid.className = "grid";
-      cols.forEach((c) => grid.appendChild(tileEl(c)));
-      app.appendChild(grid);
+      grid.className = "media-grid";
+      group.items.forEach((item, i) => grid.appendChild(mediaItemEl(item, yearData.items.indexOf(item), yearData.items)));
+      block.appendChild(grid);
+
+      section.appendChild(block);
     }
 
-    if (pendingScrollCategory) {
-      const target = document.getElementById(`sec-${pendingScrollCategory}`);
-      pendingScrollCategory = null;
-      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
-    } else {
-      window.scrollTo(0, 0);
-    }
-    setActiveNav(null);
+    return section;
   }
 
-  function renderCollection(slug) {
-    const col = collections.find((c) => c.slug === slug);
-    if (!col) {
-      app.innerHTML = `<p style="padding:3rem 0;">Collection not found. <a href="#/">Go back</a>.</p>`;
-      return;
-    }
-    app.innerHTML = "";
-
-    const header = document.createElement("div");
-    header.className = "collection-header";
-    header.innerHTML = `
-      <a class="back-link" href="#/">&larr; All work</a>
-      <h1>${col.title}</h1>
-      <p>${col.blurb || ""}</p>
-    `;
-    app.appendChild(header);
-
-    const grid = document.createElement("div");
-    grid.className = "media-grid";
-    col.items.forEach((item, idx) => grid.appendChild(mediaItemEl(item, idx, col.items)));
-    app.appendChild(grid);
-
-    window.scrollTo(0, 0);
-    setActiveNav(col.category);
+  // ---------- Year navigation chrome ----------
+  function goToPanelIndex(idx) {
+    if (idx < 0 || idx >= panels.length) return;
+    panels[idx].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
   }
 
-  function setActiveNav(cat) {
-    document.querySelectorAll(".site-nav a").forEach((a) => {
-      a.classList.toggle("active", a.dataset.nav === cat);
+  function currentPanelIndex() {
+    const scrollLeft = timelineEl.scrollLeft;
+    const width = timelineEl.clientWidth || 1;
+    return Math.round(scrollLeft / width);
+  }
+
+  function updateChrome() {
+    const idx = Math.min(Math.max(currentPanelIndex(), 0), years.length - 1);
+    const y = years[idx];
+    if (y) currentYearEl.textContent = y.year;
+    yearDots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === idx));
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= years.length - 1;
+  }
+
+  function buildChrome() {
+    yearDots.innerHTML = "";
+    years.forEach((y, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = y.year;
+      btn.addEventListener("click", () => goToPanelIndex(i));
+      yearDots.appendChild(btn);
+    });
+    prevBtn.addEventListener("click", () => goToPanelIndex(currentPanelIndex() - 1));
+    nextBtn.addEventListener("click", () => goToPanelIndex(currentPanelIndex() + 1));
+    wordmarkLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToPanelIndex(0);
     });
   }
 
-  // ---------- Router ----------
-  function route() {
-    const hash = location.hash || "#/";
-    const collectionMatch = hash.match(/^#\/collection\/([\w-]+)/);
-    if (collectionMatch) {
-      renderCollection(collectionMatch[1]);
-    } else {
-      renderHome();
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+      return;
     }
-  }
+    if (e.key === "ArrowLeft") goToPanelIndex(currentPanelIndex() - 1);
+    if (e.key === "ArrowRight") goToPanelIndex(currentPanelIndex() + 1);
+  });
 
-  window.addEventListener("hashchange", route);
-
-  document.querySelectorAll(".site-nav a[data-nav]").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      pendingScrollCategory = a.dataset.nav;
-      if ((location.hash || "#/") === "#/") {
-        route();
-      } else {
-        location.hash = "#/";
-      }
+  let scrollTicking = false;
+  timelineEl.addEventListener("scroll", () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      updateChrome();
+      scrollTicking = false;
     });
   });
 
-  fetch("data/collections.json")
+  fetch("data/timeline.json")
     .then((r) => r.json())
     .then((data) => {
-      collections = data;
-      route();
+      years = data;
+      timelineEl.innerHTML = "";
+      panels = years.map((y) => {
+        const panel = buildYearPanel(y);
+        timelineEl.appendChild(panel);
+        return panel;
+      });
+      buildChrome();
+      updateChrome();
     })
     .catch((err) => {
-      app.innerHTML = `<p style="padding:3rem 0;color:#f88;">Couldn't load collections.json — are you running this from a local server (not file://)? ${err}</p>`;
+      timelineEl.innerHTML = `<p style="padding:6rem 2rem;color:#f88;">Couldn't load timeline.json — are you running this from a local server (not file://)? ${err}</p>`;
     });
 })();

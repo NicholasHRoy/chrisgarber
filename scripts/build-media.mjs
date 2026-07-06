@@ -74,6 +74,19 @@ function slugifyBasename(filename) {
     .slice(0, 60) || "item";
 }
 
+function getYear(inputPath) {
+  try {
+    const raw = execFileSync("mdls", ["-name", "kMDItemContentCreationDate", "-raw", inputPath]).toString().trim();
+    const d = new Date(raw);
+    if (!isNaN(d.getTime()) && d.getFullYear() > 1990) return d.getFullYear();
+  } catch {
+    // fall through
+  }
+  const stat = fs.statSync(inputPath);
+  const fallback = stat.birthtime && stat.birthtime.getTime() > 0 ? stat.birthtime : stat.mtime;
+  return fallback.getFullYear();
+}
+
 function buildImage(inputPath, outDir, baseName) {
   ensureDir(path.join(outDir, "thumb"));
   ensureDir(path.join(outDir, "full"));
@@ -163,7 +176,7 @@ function main() {
   ensureDir(DOC_OUT);
   ensureDir(DATA_OUT);
 
-  const manifest = [];
+  const allItems = [];
 
   for (const col of COLLECTIONS) {
     const folderPath = path.join(RAW, col.folder);
@@ -177,7 +190,6 @@ function main() {
       .sort(naturalCompare);
 
     const outDir = path.join(IMG_OUT, col.slug);
-    const items = [];
     const usedNames = new Set();
 
     for (const file of files) {
@@ -202,21 +214,41 @@ function main() {
           continue;
         }
         if (item) {
+          item.year = getYear(inputPath);
+          item.collectionSlug = col.slug;
+          item.collectionTitle = col.title;
+          item.category = col.category;
           item.alt = `${col.title} — ${path.parse(file).name}`;
-          items.push(item);
-          console.log("ok");
+          allItems.push(item);
+          console.log(`ok (${item.year})`);
         }
       } catch (err) {
         console.log(`FAILED: ${err.message}`);
       }
     }
-
-    const cover = items.find((i) => i.thumb)?.thumb || null;
-    manifest.push({ ...col, cover, items });
   }
 
-  fs.writeFileSync(path.join(DATA_OUT, "collections.json"), JSON.stringify(manifest, null, 2));
-  console.log(`\nWrote manifest with ${manifest.length} collections.`);
+  const byYear = new Map();
+  for (const item of allItems) {
+    if (!byYear.has(item.year)) byYear.set(item.year, []);
+    byYear.get(item.year).push(item);
+  }
+
+  // within a year, keep collections grouped together rather than interleaved
+  const collectionOrder = COLLECTIONS.map((c) => c.slug);
+  for (const items of byYear.values()) {
+    items.sort((a, b) => collectionOrder.indexOf(a.collectionSlug) - collectionOrder.indexOf(b.collectionSlug));
+  }
+
+  const years = [...byYear.keys()].sort((a, b) => b - a);
+  const timeline = years.map((year) => ({
+    year,
+    items: byYear.get(year),
+    collections: [...new Set(byYear.get(year).map((i) => i.collectionTitle))],
+  }));
+
+  fs.writeFileSync(path.join(DATA_OUT, "timeline.json"), JSON.stringify(timeline, null, 2));
+  console.log(`\nWrote timeline manifest: ${years.length} years (${years[years.length - 1]}–${years[0]}), ${allItems.length} items.`);
 }
 
 main();
