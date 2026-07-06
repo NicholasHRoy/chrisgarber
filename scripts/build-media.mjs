@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds optimized web assets + a JSON manifest from raw-media/ into site/assets + site/data.
+// Builds optimized web assets + a JSON manifest from raw-media/ into docs/assets + docs/data.
 // Requires: sips, ffmpeg, ffprobe, pdftoppm (all macOS-native or homebrew installs).
 
 import { execFileSync } from "node:child_process";
@@ -8,7 +8,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(new URL(".", import.meta.url).pathname, "..");
 const RAW = path.join(ROOT, "raw-media");
-const SITE = path.join(ROOT, "site");
+const SITE = path.join(ROOT, "docs");
 const IMG_OUT = path.join(SITE, "assets", "img");
 const VIDEO_OUT = path.join(SITE, "assets", "video");
 const DOC_OUT = path.join(SITE, "assets", "docs");
