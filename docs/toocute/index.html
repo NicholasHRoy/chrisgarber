@@ -198,7 +198,7 @@
     <div class="wrap">
       <h1 class="rise">Streetwear designed to be <em>too cute</em> for negativity.</h1>
       <p class="lede rise">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
-      <div class="walls" data-wall="love-collection self-care we-can-talk let-it-go pure-bliss-hats unown-tees collection-one"></div>
+      <div class="walls" data-wall="love-collection self-care we-can-talk pure-bliss-hats let-it-go unown-tees collection-one"></div>
     </div>
   </section>
 
@@ -345,6 +345,8 @@
   var LEAD = { "cut-n-sew": ["img-0394", "img-0899", "img-3404", "img-0439", "img-0267", "img-9429", "img-0960", "img-0764", "img-5095"],
                "they-bury-us": ["img-5377-2", "img-5354-2", "img-5391-2"] };
 
+  // Collection names as the shop's archive gives them.
+  var NAMES = { "self-care": "Self Care Hoodies", "we-can-talk": "We Can Talk About It", "pure-bliss-hats": "Pure Bliss" };
   var view = document.getElementById("view"), stage = view.querySelector(".stage"), cap = view.querySelector(".cap"), set = [], at = 0;
   function showAt(i) {
     at = (i + set.length) % set.length;
@@ -369,6 +371,7 @@
     wall.dataset.wall.split(" ").forEach(function (slug) {
       var items = all.filter(function (it) { return it.collectionSlug === slug && it.type !== "pdf"; });
       if (items.length < 4) return;
+      if (NAMES[slug]) items.forEach(function (it) { it.collectionTitle = NAMES[slug]; });
       var lead = LEAD[slug] || [];
       items.sort(function (a, b) {
         var x = lead.indexOf(stem(a)), y = lead.indexOf(stem(b));
