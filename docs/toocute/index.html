@@ -10,7 +10,7 @@
     --paper: #faf6f1; --ink: #17130f; --muted: #6a625a; --pink: #f00f0f; --pink-ink: #ffffff;
     --night: #14110f; --on-night: #f7f1ea; --night-muted: #b5aca2;
     --leaf: #173d2a; --on-leaf: #f1f6ec; --leaf-muted: #b9cdb6; --sprout: #8fe07a;
-    --pad: clamp(1.25rem, 5vw, 4.5rem); --head-h: 4rem;
+    --pad: clamp(1rem, 2.2vw, 2rem); --head-h: 4rem;
     --display: "Helvetica Neue", "Arial Nova", Arial, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -46,12 +46,12 @@
   :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
   section { padding: clamp(4.5rem, 11vw, 9rem) var(--pad); }
-  .wrap { max-width: 82rem; margin: 0 auto; }
+  .wrap { max-width: 100rem; margin: 0 auto; }
   h1, h2 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
-  h1 { font-size: clamp(2.7rem, 8.6vw, 7.25rem); max-width: 13ch; }
-  h2 { font-size: clamp(2.3rem, 6.6vw, 5.25rem); max-width: 14ch; }
+  h1 { font-size: clamp(2.3rem, 7.4vw, 4rem); max-width: 13ch; }
+  h2 { font-size: clamp(2rem, 6vw, 3.75rem); max-width: 14ch; }
   h1 .mark { display: inline-block; width: auto; height: 1.18em; margin: -0.25em 0.02em -0.2em; vertical-align: -0.08em; object-fit: contain; }
-  @media (min-width: 56rem) { h1 { max-width: none; font-size: clamp(3.5rem, 7.4vw, 7rem); line-height: 1.08; } }
+  @media (min-width: 56rem) { h1 { max-width: none; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.08; } }
   .lede { font-size: clamp(1.125rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 34rem; text-wrap: pretty; }
   h1 em, h2 em { font-style: normal; color: var(--pink); }
 
