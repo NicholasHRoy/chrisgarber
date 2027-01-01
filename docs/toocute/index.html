@@ -52,7 +52,7 @@
   h1 { font-size: clamp(2.3rem, 7.4vw, 4rem); max-width: 13ch; }
   h2 { font-size: clamp(2rem, 6vw, 3.75rem); max-width: 14ch; }
   h1 .mark { display: inline-block; width: auto; height: 1.18em; margin: -0.25em 0.02em -0.2em; vertical-align: -0.08em; object-fit: contain; }
-  @media (min-width: 56rem) { h1 { max-width: none; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.08; } }
+  @media (min-width: 56rem) { h1 { max-width: none; font-size: min(4.1vw, 4.6rem); line-height: 1.15; white-space: nowrap; } h2 { max-width: none; text-wrap: wrap; } }
   .lede { font-size: clamp(1.125rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 34rem; text-wrap: pretty; }
   h1 em, h2 em { font-style: normal; color: var(--pink); }
 
@@ -63,25 +63,34 @@
   .strip .bento { --cols: 10; --gap: 3px; }
   .strip .tile { border-radius: 0; }
   @media (max-width: 46rem) { .strip .bento { --cols: 5; } }
-  #browse { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; overflow-y: auto; }
+  #browse { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; overflow: hidden; }
+  #browse[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .browse-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem var(--pad) 0.2rem; }
   .browse-head h2 { font-size: 1.5rem; letter-spacing: -0.03em; max-width: none; }
-  .colls { padding-bottom: 2rem; }
-  .cnav { display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem calc(var(--pad) - 0.6rem); }
-  .ctabs { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
-  .ctabs::-webkit-scrollbar, .track::-webkit-scrollbar { display: none; }
-  .chip { flex: none; min-height: 2.5rem; padding: 0 0.1rem; margin: 0 0.6rem; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; font-size: 0.875rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  .chip small { font-size: 0.75rem; font-weight: 500; margin-right: 0.4rem; font-variant-numeric: tabular-nums; }
+  .colls { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 0; }
+  @media (max-width: 46rem) {
+    .colls { grid-template-columns: 4.1rem minmax(0, 1fr); }
+    .cnav { padding-left: 0.6rem; }
+    .chip { grid-template-columns: 1.1rem; gap: 0; min-height: 3rem; padding: 0; }
+    .chip small { position: absolute; left: 1.35rem; font-size: 0.6875rem; }
+    .chip span { display: none; }
+  }
+  .cnav { overflow-y: auto; padding: 0.75rem 0 2rem var(--pad); scrollbar-width: none; }
+  .cnav::-webkit-scrollbar, .track::-webkit-scrollbar { display: none; }
+  .ctabs { position: relative; display: grid; gap: 0.1rem; }
+  .ctabs::before { content: ""; position: absolute; left: calc(0.55rem - 0.5px); top: 1.1rem; bottom: 1.1rem; width: 1px; background: #d9d0c5; }
+  .chip { position: relative; display: grid; grid-template-columns: 1.1rem auto 1fr; align-items: center; gap: 0.6rem; min-height: 2.6rem; padding: 0 0.5rem 0 0; border: 0; background: none; cursor: pointer; text-align: left; font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+  .chip i { justify-self: center; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--paper); transition: scale 0.2s; }
+  .chip small { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .chip:hover { color: var(--ink); }
-  .chip[aria-current="true"] { color: var(--ink); border-bottom-color: var(--pink); }
-  .arrow { flex: none; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: none; font-size: 1.5rem; line-height: 1; cursor: pointer; }
-  .arrow:hover { background: var(--ink); color: var(--paper); }
-  .arrow:disabled { opacity: 0.25; cursor: default; background: none; color: inherit; }
-  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; container-type: inline-size; }
+  .chip[aria-current="true"] { color: var(--ink); font-weight: 700; }
+  .chip[aria-current="true"] i { scale: 1.55; }
+  .track { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y proximity; scrollbar-width: none; overscroll-behavior: contain; }
+  .slide { flex: none; min-width: 0; scroll-snap-align: start; container-type: inline-size; padding-bottom: 1.75rem; }
   .slide .bento { --cols: 10; --gap: 3px; }
   .slide .tile { border-radius: 0; }
-  .slide .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 0.8rem var(--pad) 0; }
+  .slide .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 0.6rem var(--pad) 0 0.75rem; }
+  .slide .cap h2::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem; border-radius: 50%; background: var(--c); vertical-align: 0.08em; }
   .slide .cap h2 { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; max-width: none; }
   .slide .cap span { color: var(--muted); font-size: 0.9375rem; }
   .more-link { margin-left: auto; min-height: 2.5rem; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 600; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
@@ -337,11 +346,7 @@
     <button class="x" type="button" aria-label="Close" data-close>×</button>
   </div>
   <div class="colls" id="colls">
-      <div class="cnav">
-        <button class="arrow" type="button" id="cprev" aria-label="Earlier collection">‹</button>
-        <div class="ctabs" id="chips"></div>
-        <button class="arrow" type="button" id="cnext" aria-label="Later collection">›</button>
-      </div>
+      <nav class="cnav" aria-label="Collections by year"><div class="ctabs" id="chips"></div></nav>
       <div class="track" id="track" tabindex="0" aria-label="Collections, oldest to newest"></div>
     </div>
 </dialog>
@@ -646,16 +651,16 @@
   // belong to each collection; text is the write-up shown under Learn more (none written yet).
   var SHOP = "https://www.toocutecollections.com/shop/p/";
   var COLLS = {
-    "collection-one": { name: "Collection One" },
-    "let-it-go": { name: "Let It Go" },
-    "pure-bliss-hats": { name: "Pure Bliss" },
-    "toocute-beanies": { name: "TooCute Beanies" },
-    "we-can-talk": { name: "We Can Talk About It", pieces: [["Denim We Can Talk T Shirt", "denim-we-can-talk-tee"], ["White We Can Talk T Shirt", "white-we-can-talk-tee"]] },
-    "unown-tees": { name: "Unown Tee's", pieces: [["Ivory Unown T Shirt", "ivoryunowntshirt"]] },
-    "self-care": { name: "Self Care Hoodies", pieces: [["Baby Blue Self Care Hoodie", "babyblueselfcarehoodie"], ["Navy Self Care Hoodie", "navyselfcarehoodie"]] },
-    "toocute-tanks": { name: "TooCute Tank Tops", pieces: [["Black Muscle Tank Top", "black-muscle-tank-top"], ["Cream Muscle Tank Top", "cream-muscle-tank-top"]] },
-    "they-bury-us": { name: "They Bury Us", pieces: [["They Bury Us Tee", "theyburyustee"], ["Royal Blue Save The Soil Trucker Cap", "royalbluetruckerhat"], ["Cream-Brown Save The Soil Trucker Cap", "creambrowntruckerhat"]] },
-    "love-collection": { name: "Love Collection", pieces: [["Love is Infinite Mohair Mock Neck", "mohair-mock-neck"], ["Feeling is Healing Crewneck", "feeling-is-healing-crewneck"], ["Feel The Love Tee", "feelthelovetee"], ["Wide Leg Cargo Pants", "cargo-pants"]] }
+    "collection-one": { color: "#b3122a", name: "Collection One" },
+    "let-it-go": { color: "#e2b93b", name: "Let It Go" },
+    "pure-bliss-hats": { color: "#e07f68", name: "Pure Bliss" },
+    "toocute-beanies": { color: "#1584a6", name: "TooCute Beanies" },
+    "we-can-talk": { color: "#a9c63f", name: "We Can Talk About It", pieces: [["Denim We Can Talk T Shirt", "denim-we-can-talk-tee"], ["White We Can Talk T Shirt", "white-we-can-talk-tee"]] },
+    "unown-tees": { color: "#d8c98f", name: "Unown Tee's", pieces: [["Ivory Unown T Shirt", "ivoryunowntshirt"]] },
+    "self-care": { color: "#7cc4ee", name: "Self Care Hoodies", pieces: [["Baby Blue Self Care Hoodie", "babyblueselfcarehoodie"], ["Navy Self Care Hoodie", "navyselfcarehoodie"]] },
+    "toocute-tanks": { color: "#2b2623", name: "TooCute Tank Tops", pieces: [["Black Muscle Tank Top", "black-muscle-tank-top"], ["Cream Muscle Tank Top", "cream-muscle-tank-top"]] },
+    "they-bury-us": { color: "#2f8f46", name: "They Bury Us", pieces: [["They Bury Us Tee", "theyburyustee"], ["Royal Blue Save The Soil Trucker Cap", "royalbluetruckerhat"], ["Cream-Brown Save The Soil Trucker Cap", "creambrowntruckerhat"]] },
+    "love-collection": { color: "#e8486a", name: "Love Collection", pieces: [["Love is Infinite Mohair Mock Neck", "mohair-mock-neck"], ["Feeling is Healing Crewneck", "feeling-is-healing-crewneck"], ["Feel The Love Tee", "feelthelovetee"], ["Wide Leg Cargo Pants", "cargo-pants"]] }
   };
   // Fill a grid cols wide and rows high (rows even) with exactly count tiles, by joining cells
   // into large, wide and tall tiles. Returns [column, row, width, height] for each tile.
@@ -700,7 +705,7 @@
     about.showModal(); about.scrollTop = 0;
   }
   function scroller(all) {
-    var track = document.getElementById("track"), chips = document.getElementById("chips"), prev = document.getElementById("cprev"), next = document.getElementById("cnext");
+    var track = document.getElementById("track"), chips = document.getElementById("chips");
     var list = Object.keys(COLLS).map(function (slug) {
       var c = COLLS[slug];
       c.items = all.filter(function (it) { return it.collectionSlug === slug && it.type === "image"; }).map(function (it) {
@@ -733,23 +738,23 @@
       more.addEventListener("click", function () { learn(c); });
       cap.appendChild(h); cap.appendChild(meta); cap.appendChild(more);
       slide.appendChild(grid); slide.appendChild(cap); track.appendChild(slide); slides.push(slide);
-      var tab = document.createElement("button"), y = document.createElement("small");
-      tab.type = "button"; tab.className = "chip"; y.textContent = c.year; tab.appendChild(y); tab.appendChild(document.createTextNode(c.name));
+      slide.style.setProperty("--c", c.color);
+      var tab = document.createElement("button"), dot = document.createElement("i"), y = document.createElement("small"), nm = document.createElement("span");
+      tab.type = "button"; tab.className = "chip"; tab.style.setProperty("--c", c.color); tab.setAttribute("aria-label", c.year + " " + c.name);
+      y.textContent = c.year; nm.textContent = c.name; tab.appendChild(dot); tab.appendChild(y); tab.appendChild(nm);
       tab.addEventListener("click", function () { go(k); });
       chips.appendChild(tab); tabs.push(tab);
     });
-    function go(k) { k = Math.max(0, Math.min(slides.length - 1, k)); track.scrollTo({ left: slides[k].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" }); }
+    function go(k) { k = Math.max(0, Math.min(slides.length - 1, k)); track.scrollTo({ top: slides[k].offsetTop - slides[0].offsetTop, behavior: still ? "auto" : "smooth" }); }
     function mark() {
-      now = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      var y = track.scrollTop + track.clientHeight * 0.3, base = slides[0].offsetTop; now = 0;
+      slides.forEach(function (sl, k) { if (sl.offsetTop - base <= y) now = k; });
+      if (track.scrollTop + track.clientHeight >= track.scrollHeight - 2) now = slides.length - 1;
       tabs.forEach(function (t, k) { if (k === now) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
-      prev.disabled = now === 0; next.disabled = now === slides.length - 1;
-      var t = tabs[now]; if (t) chips.scrollTo({ left: t.offsetLeft - chips.offsetLeft - chips.clientWidth / 2 + t.offsetWidth / 2, behavior: "auto" });
     }
     var tick = 0;
     track.addEventListener("scroll", function () { if (tick) return; tick = requestAnimationFrame(function () { tick = 0; mark(); }); }, { passive: true });
-    track.addEventListener("keydown", function (ev) { if (ev.key === "ArrowLeft") { ev.preventDefault(); go(now - 1); } if (ev.key === "ArrowRight") { ev.preventDefault(); go(now + 1); } });
-    prev.addEventListener("click", function () { go(now - 1); });
-    next.addEventListener("click", function () { go(now + 1); });
+    track.addEventListener("keydown", function (ev) { if (ev.key === "ArrowUp") { ev.preventDefault(); go(now - 1); } if (ev.key === "ArrowDown") { ev.preventDefault(); go(now + 1); } });
     var browse = document.getElementById("browse");
     browse.querySelector("[data-close]").addEventListener("click", function () { browse.close(); });
     document.querySelectorAll("[data-browse]").forEach(function (b) {
