@@ -40,6 +40,7 @@
   .acts { display: flex; align-items: center; gap: clamp(0.9rem, 3vw, 1.6rem); }
   .txt { color: inherit; font-weight: 600; font-size: 0.9375rem; text-decoration: none; padding: 0.6rem 0; }
   .txt:hover { color: var(--pink); }
+  button.txt { border: 0; background: none; cursor: pointer; font-family: inherit; }
   .btn.line { background: none; color: var(--on-night); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-night) 45%, transparent); }
   .btn.line:hover { background: var(--on-night); color: var(--night); }
   .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
@@ -58,7 +59,14 @@
   /* 1. Models */
   .one { padding-top: var(--head-h); }
   /* Collections, oldest to newest: one slide each, all the same size, scrolled sideways */
-  .colls { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); }
+  .strip { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); container-type: inline-size; }
+  .strip .bento { --cols: 10; --gap: 3px; }
+  .strip .tile { border-radius: 0; }
+  @media (max-width: 46rem) { .strip .bento { --cols: 5; } }
+  #browse { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; overflow-y: auto; }
+  .browse-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem var(--pad) 0.2rem; }
+  .browse-head h2 { font-size: 1.5rem; letter-spacing: -0.03em; max-width: none; }
+  .colls { padding-bottom: 2rem; }
   .cnav { display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem calc(var(--pad) - 0.6rem); }
   .ctabs { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
   .ctabs::-webkit-scrollbar, .track::-webkit-scrollbar { display: none; }
@@ -167,7 +175,7 @@
   .ico svg { overflow: visible; }
   @media (max-width: 34rem) { .acts .ico.wide { display: none; } }
   @media (max-width: 23rem) { .top .txt { display: none; } }
-  @media (max-width: 30rem) { .acts { gap: 0.55rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
+  @media (max-width: 30rem) { .txt { font-size: 0.875rem; } .acts { gap: 0.6rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
   .social .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; margin: 0 -0.6rem; }
   .social .ico svg { width: 1.45rem; height: 1.45rem; }
 
@@ -255,6 +263,7 @@
 <header class="top">
   <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute"></a>
   <nav class="acts">
+    <button class="txt" type="button" data-browse>Collections</button>
     <a class="txt" href="https://www.toocutecollections.com">Shop</a>
     <button class="btn" type="button" data-contact>Contact</button>
   </nav>
@@ -263,14 +272,7 @@
 <main id="top">
 
   <section class="one">
-    <div class="colls" id="colls">
-      <div class="cnav">
-        <button class="arrow" type="button" id="cprev" aria-label="Earlier collection">‹</button>
-        <div class="ctabs" id="chips"></div>
-        <button class="arrow" type="button" id="cnext" aria-label="Later collection">›</button>
-      </div>
-      <div class="track" id="track" tabindex="0" aria-label="Collections, oldest to newest"></div>
-    </div>
+    <div class="strip" id="strip"><div class="bento"></div></div>
     <div class="wrap">
       <h1>Streetwear designed to be <img class="mark" src="logo.png" width="516" height="198" alt="TooCute"> for negativity.</h1>
       <p class="lede">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
@@ -328,6 +330,21 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.400 2.900 5.900L4 21.500l4.600-2.100c1.100.300 2.200.500 3.400.500 5.500 0 10-3.800 10-8.400S17.500 3 12 3z"/></svg>
   </button>
 </div>
+
+<dialog id="browse" aria-labelledby="btitle">
+  <div class="browse-head">
+    <h2 id="btitle">Collections</h2>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+  </div>
+  <div class="colls" id="colls">
+      <div class="cnav">
+        <button class="arrow" type="button" id="cprev" aria-label="Earlier collection">‹</button>
+        <div class="ctabs" id="chips"></div>
+        <button class="arrow" type="button" id="cnext" aria-label="Later collection">›</button>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="Collections, oldest to newest"></div>
+    </div>
+</dialog>
 
 <dialog id="about" aria-labelledby="atitle">
   <div class="about-in">
@@ -456,6 +473,7 @@
       { ids: [133, 134, 148] },
       86, 144, 145, 143
     ],
+    header: [1, 2, 4, 11, 15, 22, 24, 27, 30, 32, 45, 46, 53, 57, 75, 90, 95, 96, 99, 109],
     three: [
       { piece: "blue-cap", ids: [73, 74] },
       19, 21,
@@ -611,7 +629,7 @@
             }, { threshold: 0.35 }).observe(f.wrap);
             setTimeout(function () {
               setInterval(function () {
-                if (!seen || document.hidden || view.open) return;
+                if (!seen || document.hidden || document.querySelector("dialog[open]")) return;
                 var next = (shown + 1) % sl.items.length;
                 fl.show(sl.items[next], function () { shown = next; num.textContent = (next + 1) + "/" + sl.items.length; firstEl = null; });
               }, 4200);
@@ -732,7 +750,42 @@
     track.addEventListener("keydown", function (ev) { if (ev.key === "ArrowLeft") { ev.preventDefault(); go(now - 1); } if (ev.key === "ArrowRight") { ev.preventDefault(); go(now + 1); } });
     prev.addEventListener("click", function () { go(now - 1); });
     next.addEventListener("click", function () { go(now + 1); });
-    mark();
+    var browse = document.getElementById("browse");
+    browse.querySelector("[data-close]").addEventListener("click", function () { browse.close(); });
+    document.querySelectorAll("[data-browse]").forEach(function (b) {
+      b.addEventListener("click", function () { browse.showModal(); browse.scrollTop = 0; mark(); });
+    });
+  }
+
+  // The header wall: ten tiles on ten columns (five on phones). Each tile flips to a header photo
+  // that is not showing anywhere else on the wall.
+  var HD = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[6,1,1,1],[7,1,1,2],[8,1,2,2],[10,1,1,1],[4,2,1,1],[5,2,2,1],[10,2,1,1]];
+  var HM = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[4,2,1,1],[5,3,1,2],[3,3,2,2],[5,2,1,1],[1,4,1,1],[1,3,2,1],[2,4,1,1]];
+  function strip(all) {
+    var host = document.getElementById("strip"), grid = host.querySelector(".bento");
+    var items = PICK.header.map(function (i) { return all[i]; }).filter(Boolean), n = Math.min(HD.length, items.length);
+    label(items);
+    var showing = [], tiles = [];
+    for (var i = 0; i < n; i++) (function (i) {
+      var d = HD[i], m = HM[i], b = document.createElement("button");
+      b.type = "button"; b.className = "tile" + (i % 3 === 1 ? " up" : "");
+      b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+      var fl = flipper(b, b, d[2] * d[3] > 1); fl.first(items[i]); showing[i] = i;
+      b.setAttribute("aria-label", "Enlarge " + items[i].label);
+      b.addEventListener("click", function () { set = items; view.showModal(); showAt(showing[i]); });
+      grid.appendChild(b); tiles.push({ el: b, fl: fl });
+    })(i);
+    if (still || items.length <= n) return;
+    var last = -1, seen = true;
+    if (io) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; }).observe(host);
+    setInterval(function () {
+      if (!seen || document.hidden || document.querySelector("dialog[open]")) return;
+      var t; do { t = Math.floor(Math.random() * n); } while (t === last);
+      var free = items.map(function (_, k) { return k; }).filter(function (k) { return showing.indexOf(k) < 0; });
+      var next = free[Math.floor(Math.random() * free.length)];
+      last = t;
+      tiles[t].fl.show(items[next], function () { showing[t] = next; tiles[t].el.setAttribute("aria-label", "Enlarge " + items[next].label); });
+    }, 2400);
   }
 
   // The floating bubble: socials and contact.
@@ -747,6 +800,7 @@
 
   fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
     all.forEach(function (it, n) { it.n = n; });
+    strip(all);
     scroller(all);
     document.querySelectorAll("[data-wall]").forEach(function (w) { build(w, all); });
   });
