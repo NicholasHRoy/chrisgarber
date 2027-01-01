@@ -23,7 +23,7 @@ closet, not for a brand page.
 | `docs/toocute/spin/spin.css` | Styles. Uses the page's own custom properties (`--paper`, `--ink`, `--muted`, `--pink`, `--pink-ink`). |
 | `docs/toocute/spin/img/*.webp` | Nine transparent cut-outs, longest side 960 px, about 500 KB in total. |
 | `scripts/build-spin-pieces.py` | Remakes the cut-outs from files already in `docs/assets` and prints each piece's measurements. |
-| `README.md` | Two lines added to the file list. |
+| `README.md` | Three lines added to the file list. |
 | `SPIN-A-FIT.md` | This file. It sits at the repo root so Netlify (publish dir `docs/`) does not serve it. |
 
 ## The pieces
