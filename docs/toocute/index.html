@@ -90,6 +90,17 @@
   }
   .two .tile { background: #25201c; }
   .three .tile { background: #0f2a1c; }
+  .tile .open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .tile .buy {
+    position: absolute; left: 0.5rem; bottom: 0.5rem; max-width: calc(100% - 1rem); padding: 0.35rem 0.75rem; border-radius: 999px;
+    background: #faf6f1; color: #17130f; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; text-decoration: none;
+    opacity: 0; translate: 0 0.3rem; transition: opacity 0.2s, translate 0.2s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tile:hover .buy, .tile:focus-within .buy { opacity: 1; translate: 0 0; }
+  .tile .buy:hover { background: var(--pink); color: #fff; }
+  @media (hover: none) { .tile .buy { opacity: 1; translate: 0 0; font-size: 0.75rem; padding: 0.25rem 0.55rem; } }
+  #view .cap a { color: #fff; font-weight: 600; margin-left: 0.75rem; }
   .tile img, .tile video { object-position: 50% 28%; transition: scale 0.5s ease; }
   .tile:hover img, .tile:hover video { scale: 1.04; }
   @media (max-width: 46rem) {
@@ -120,6 +131,8 @@
   .acts .ico:hover { color: var(--pink); }
   .acts .ico svg { width: 1.35rem; height: 1.35rem; }
   .acts .ico + .ico { margin-left: calc(clamp(0.9rem, 3vw, 1.6rem) * -0.6); }
+  .ico svg { overflow: visible; }
+  @media (max-width: 34rem) { .acts .ico.wide { display: none; } }
   @media (max-width: 23rem) { .top .txt { display: none; } }
   @media (max-width: 30rem) { .acts { gap: 0.55rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
   .social .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; margin: 0 -0.6rem; }
@@ -187,6 +200,7 @@
     <a class="txt" href="https://www.toocutecollections.com">Shop</a>
     <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
     <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a class="ico wide" href="https://www.youtube.com/@toocutecollections" aria-label="TooCute on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
     <button class="btn" type="button" data-contact>Contact</button>
   </nav>
 </header>
@@ -241,6 +255,7 @@
       <a href="https://www.toocutecollections.com">Shop</a>
       <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
       <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a class="ico" href="https://www.youtube.com/@toocutecollections" aria-label="TooCute on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
     </nav>
     <span>© <span id="yr">2027</span> TooCute · Sacramento, CA</span>
   </div>
@@ -355,6 +370,29 @@
     three: [19, 21, 36, 37, 38, 39, 48, 59, 70, 71, 72, 73, 74, 76]
   };
 
+  // Pieces in the shop, and which photos show each one. Chosen in the photo sorter.
+  var PIECES = {};
+  var TAG = {};
+  function pieceOf(it) { return PIECES[TAG[it.n]] || null; }
+  // A tile: a frame holding a button that opens the photo and, for a tagged photo, a link to its piece.
+  function frame(it, d, m, onOpen) {
+    var w = document.createElement("div"), b = document.createElement("button"), p = pieceOf(it);
+    w.className = "tile"; b.type = "button"; b.className = "open";
+    w.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+    b.addEventListener("click", onOpen); w.appendChild(b);
+    if (p && p.url) { var a = document.createElement("a"); a.className = "buy"; a.href = p.url; a.textContent = p.name; w.appendChild(a); }
+    return { wrap: w, btn: b };
+  }
+  // Keep photos of the same piece next to each other.
+  function together(items) {
+    var out = [], used = [];
+    items.forEach(function (it, k) {
+      if (used[k]) return; out.push(it); used[k] = true;
+      var t = TAG[it.n]; if (!t) return;
+      items.forEach(function (o, j) { if (!used[j] && TAG[o.n] === t) { out.push(o); used[j] = true; } });
+    });
+    return out;
+  }
   var view = document.getElementById("view"), stage = view.querySelector(".stage"), cap = view.querySelector(".cap"), set = [], at = 0;
   function showAt(i) {
     at = (i + set.length) % set.length;
@@ -363,6 +401,8 @@
     else { el = document.createElement("img"); el.src = "../" + it.full; el.alt = it.label; }
     stage.replaceChildren(el);
     cap.textContent = it.collectionTitle + " · " + (at + 1) + " of " + set.length;
+    var p = pieceOf(it);
+    if (p && p.url) { var a = document.createElement("a"); a.href = p.url; a.textContent = "Shop the " + p.name; cap.appendChild(a); }
   }
   view.querySelector(".prev").addEventListener("click", function () { showAt(at - 1); });
   view.querySelector(".next").addEventListener("click", function () { showAt(at + 1); });
@@ -392,7 +432,7 @@
     return out;
   }
   function build(wall, all) {
-    var items = mix((PICK[wall.dataset.wall] || []).map(function (i) { return all[i]; }).filter(Boolean));
+    var items = together(mix((PICK[wall.dataset.wall] || []).map(function (i) { return all[i]; }).filter(Boolean)));
     label(items);
     // Cut the list into walls of four to nine tiles, as even as possible.
     var parts = Math.ceil(items.length / 9), start = 0;
@@ -401,9 +441,8 @@
       if (n < 4) break;
       var grid = document.createElement("div"); grid.className = "bento rise";
       for (var i = 0; i < n; i++) (function (i, at0) {
-        var it = items[at0], d = D[n][i], m = M[n][i], b = document.createElement("button"), media;
-        b.type = "button"; b.className = "tile";
-        b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+        var it = items[at0], d = D[n][i], m = M[n][i], media;
+        var f = frame(it, d, m, function () { set = items; view.showModal(); showAt(at0); }), b = f.btn;
         if (it.type === "video") {
           media = document.createElement("video");
           media.muted = true; media.loop = true; media.playsInline = true; media.preload = "none";
@@ -417,8 +456,7 @@
         }
         b.appendChild(media);
         b.setAttribute("aria-label", "Enlarge " + it.label);
-        b.addEventListener("click", function () { set = items; view.showModal(); showAt(at0); });
-        grid.appendChild(b);
+        grid.appendChild(f.wrap);
       })(i, start + i);
       start += n;
       wall.appendChild(grid); watch(grid);
@@ -437,17 +475,15 @@
       group.className = "group rise"; grid.className = "bento";
       var h = document.createElement("h3"); h.textContent = items[0].collectionTitle; group.appendChild(h);
       for (var i = 0; i < n; i++) (function (i) {
-        var it = items[i], d = D[n][i], m = M[n][i], b = document.createElement("button"), img = document.createElement("img");
-        b.type = "button"; b.className = "tile";
-        b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+        var it = items[i], d = D[n][i], m = M[n][i], img = document.createElement("img");
+        var f = frame(it, d, m, function () { set = items; view.showModal(); showAt(i); }), b = f.btn;
         img.loading = "lazy"; img.alt = ""; img.src = "../" + (d[2] * d[3] > 1 ? it.full : it.thumb);
         b.appendChild(img);
         if (i === n - 1 && rest > 0) {
           var more = document.createElement("span"); more.className = "more"; more.textContent = "+" + rest + " more"; b.appendChild(more);
           b.setAttribute("aria-label", "See all " + items.length + " from " + it.collectionTitle);
         } else b.setAttribute("aria-label", "Enlarge " + it.label);
-        b.addEventListener("click", function () { set = items; view.showModal(); showAt(i); });
-        grid.appendChild(b);
+        grid.appendChild(f.wrap);
       })(i);
       group.appendChild(grid); wall.appendChild(group); watch(group);
     });
@@ -492,6 +528,7 @@
     }, 2400);
   }
   fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
+    all.forEach(function (it, n) { it.n = n; });
     strip(all);
     document.querySelectorAll("[data-wall]").forEach(function (w) { build(w, all); });
     document.querySelectorAll("[data-collections]").forEach(function (w) { collections(w, all); });
