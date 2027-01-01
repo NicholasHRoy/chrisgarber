@@ -55,18 +55,24 @@
 
   /* 1. Models */
   .one { padding-top: var(--head-h); }
-  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); }
-  .strip img { aspect-ratio: 4 / 5; object-position: 50% 25%; background: #e9e2d9; }
-  @media (max-width: 46rem) { .strip { grid-template-columns: repeat(3, 1fr); } .strip img:nth-child(n+4) { display: none; } }
+  .strip { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); overflow: hidden; }
+  .strip .run { display: flex; gap: 3px; width: max-content; animation: drift var(--secs, 90s) linear infinite; }
+  .strip:hover .run { animation-play-state: paused; }
+  .strip img { width: clamp(9rem, 17vw, 15rem); height: auto; aspect-ratio: 4 / 5; flex: none; object-position: 50% 25%; background: #e9e2d9; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .strip .run { animation: none; } }
   .one .lede { margin-top: 1.5rem; color: var(--muted); }
   .walls { margin-top: clamp(2.5rem, 6vw, 5rem); }
 
   /* Tile walls: one per collection, mixed tile sizes on a square grid */
-  .walls { display: grid; gap: clamp(2rem, 4.5vw, 3.75rem); container-type: inline-size; }
+  .walls { display: grid; gap: clamp(0.4rem, 1.1cqw, 0.9rem); container-type: inline-size; }
+  .byc { gap: clamp(2rem, 4.5vw, 3.75rem); margin-top: 0; }
   .group { display: grid; gap: 0.7rem; }
   .group h3 { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
-  .two .group h3 { color: var(--night-muted); }
-  .three .group h3 { color: var(--leaf-muted); }
+  .tile .more {
+    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 17, 15, 0.55);
+    color: #fff; font-weight: 700; font-size: clamp(1rem, 2.4cqw, 1.6rem); letter-spacing: -0.01em;
+  }
   .bento {
     --cols: 6; --gap: clamp(0.4rem, 1.1cqw, 0.9rem);
     display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
@@ -80,10 +86,6 @@
   .three .tile { background: #0f2a1c; }
   .tile img, .tile video { object-position: 50% 28%; transition: scale 0.5s ease; }
   .tile:hover img, .tile:hover video { scale: 1.04; }
-  .tile .more {
-    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 17, 15, 0.55);
-    color: #fff; font-weight: 700; font-size: clamp(1rem, 2.4cqw, 1.6rem); letter-spacing: -0.01em;
-  }
   @media (max-width: 46rem) {
     .bento { --cols: 4; }
     .tile { grid-column: var(--mc) / span var(--mw); grid-row: var(--mr) / span var(--mh); }
@@ -94,7 +96,6 @@
   .two .cols { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
   @media (min-width: 56rem) { .two .cols { grid-template-columns: 1.1fr 1fr; } }
   .two .lede { color: var(--night-muted); }
-  .two .walls { margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
 
   /* 3. Green line */
   .three { background: var(--leaf); color: var(--on-leaf); }
@@ -187,27 +188,19 @@
 <main id="top">
 
   <section class="one">
-    <div class="strip">
-      <img src="../assets/img/love-collection/thumb/tclc-final-3.jpg" width="560" height="700" alt="Model in a black TooCute graphic tee in front of crates of pink flowers">
-      <img src="../assets/img/let-it-go/thumb/final-chris-insta.jpg" width="560" height="700" alt="Smiling model in a white Let It Go tee among pink flowers">
-      <img src="../assets/img/love-collection/thumb/tclc-final-16.jpg" width="560" height="700" alt="Model reclining in a pink and red mohair sweater">
-      <img src="../assets/img/self-care/thumb/selfcarehoodies-2-rounded.jpg" width="700" height="700" alt="Model reading on the grass in a sky-blue Self Care hoodie">
-      <img src="../assets/img/love-collection/thumb/tclc-final-22.jpg" width="560" height="700" alt="Two models in matching mohair sweaters">
-      <img src="../assets/img/pure-bliss-hats/thumb/pb1.jpg" width="560" height="700" alt="Model in a black Pure Bliss cap and a floral shirt">
-    </div>
+    <div class="strip" id="strip" aria-label="TooCute photos"><div class="run"></div></div>
     <div class="wrap">
-      <h1 class="rise">Streetwear designed to be <em>too cute</em> for negativity.</h1>
-      <p class="lede rise">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
-      <div class="walls" data-wall="love-collection self-care we-can-talk pure-bliss-hats let-it-go unown-tees collection-one"></div>
+      <h1>Streetwear designed to be <em>too cute</em> for negativity.</h1>
+      <p class="lede">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
+      <div class="walls" data-wall="one"></div>
     </div>
   </section>
 
   <section class="two">
     <div class="wrap">
-      <div class="walls" data-wall="cut-n-sew"></div>
       <div class="cols">
-        <h2 class="rise">High-quality, handcrafted clothing.</h2>
-        <div class="rise">
+        <h2>High-quality, handcrafted clothing.</h2>
+        <div>
           <p class="lede">You feel best when you look your best. TooCute's unique, high-quality threads will make you feel comfortable and confident in your community. Choose from any of our designs, or commission your own custom piece.</p>
           <div class="row">
             <button class="btn pink" type="button" data-contact="commission">Commission a piece</button>
@@ -215,14 +208,21 @@
           </div>
         </div>
       </div>
+      <div class="walls" data-wall="two"></div>
     </div>
   </section>
 
   <section class="three">
     <div class="wrap">
-      <h2 class="rise">Your good vibes <em>protect the planet.</em></h2>
-      <p class="lede rise">Take pride, like we do, in wearing sustainably sourced materials. Whether it is new fabric or an upcycled custom piece, we push the envelope on sustainable fashion.</p>
-      <div class="walls" data-wall="they-bury-us"></div>
+      <h2>Your good vibes <em>protect the planet.</em></h2>
+      <p class="lede">Take pride, like we do, in wearing sustainably sourced materials. Whether it is new fabric or an upcycled custom piece, we push the envelope on sustainable fashion.</p>
+      <div class="walls" data-wall="three"></div>
+    </div>
+  </section>
+
+  <section class="four">
+    <div class="wrap">
+      <div class="walls byc" data-collections="love-collection self-care we-can-talk pure-bliss-hats let-it-go unown-tees collection-one"></div>
     </div>
   </section>
 
@@ -341,12 +341,14 @@
     8: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,1,1],[4,3,1,1],[1,4,2,1],[3,4,2,1]],
     9: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,2,1],[1,4,1,1],[2,4,1,1],[3,4,2,2],[1,5,2,1]]
   };
-  // Which pieces lead each wall; the rest follow in their own order.
-  var LEAD = { "cut-n-sew": ["img-0394", "img-0899", "img-3404", "img-0439", "img-0267", "img-9429", "img-0960", "img-0764", "img-5095"],
-               "they-bury-us": ["img-5377-2", "img-5354-2", "img-5391-2"] };
+  // Which photos and clips go where, by their number in data/media.json. Chosen in the photo sorter.
+  var PICK = {
+    strip: [1, 2, 4, 11, 15, 22, 24, 27, 30, 32, 45, 46, 53, 57, 75, 90, 95, 96, 99, 109],
+    one: [9, 23, 31, 43, 49, 50, 55, 56, 103, 111],
+    two: [42, 61, 87, 113, 135, 77, 80, 81, 82, 83, 84, 85, 86, 130, 132, 133, 134, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149],
+    three: [19, 21, 36, 37, 38, 39, 48, 59, 70, 71, 72, 73, 74, 76]
+  };
 
-  // Collection names as the shop's archive gives them.
-  var NAMES = { "self-care": "Self Care Hoodies", "we-can-talk": "We Can Talk About It", "pure-bliss-hats": "Pure Bliss" };
   var view = document.getElementById("view"), stage = view.querySelector(".stage"), cap = view.querySelector(".cap"), set = [], at = 0;
   function showAt(i) {
     at = (i + set.length) % set.length;
@@ -366,24 +368,34 @@
     if (ev.key === "ArrowRight") showAt(at + 1);
   });
 
-  function stem(it) { return (it.clip || it.full).split("/").pop().replace(/\.[a-z0-9]+$/, ""); }
+  function label(items) {
+    var seen = {};
+    items.forEach(function (it) {
+      var kind = it.type === "video" ? " clip " : it.type === "pdf" ? " tech pack " : " photo ", k = it.collectionTitle + kind;
+      seen[k] = (seen[k] || 0) + 1; it.label = k + seen[k];
+    });
+  }
+  // Spread the clips through the wall so they are not all at the end.
+  function mix(items) {
+    var v = items.filter(function (it) { return it.type === "video"; }), p = items.filter(function (it) { return it.type !== "video"; });
+    if (!v.length || !p.length) return items;
+    var out = [], n = items.length, vi = 0, pi = 0;
+    for (var k = 0; k < n; k++) {
+      if (vi < v.length && (pi >= p.length || vi * n <= k * v.length)) out.push(v[vi++]); else out.push(p[pi++]);
+    }
+    return out;
+  }
   function build(wall, all) {
-    wall.dataset.wall.split(" ").forEach(function (slug) {
-      var items = all.filter(function (it) { return it.collectionSlug === slug && it.type !== "pdf"; });
-      if (items.length < 4) return;
-      if (NAMES[slug]) items.forEach(function (it) { it.collectionTitle = NAMES[slug]; });
-      var lead = LEAD[slug] || [];
-      items.sort(function (a, b) {
-        var x = lead.indexOf(stem(a)), y = lead.indexOf(stem(b));
-        return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
-      });
-      items.forEach(function (it, i) { it.label = it.collectionTitle + (it.type === "video" ? " clip " : " photo ") + (i + 1); });
-      var n = Math.min(9, items.length), group = document.createElement("div"), grid = document.createElement("div");
-      group.className = "group rise";
-      var h = document.createElement("h3"); h.textContent = items[0].collectionTitle; group.appendChild(h);
-      grid.className = "bento";
-      for (var i = 0; i < n; i++) (function (i) {
-        var it = items[i], d = D[n][i], m = M[n][i], b = document.createElement("button"), media;
+    var items = mix((PICK[wall.dataset.wall] || []).map(function (i) { return all[i]; }).filter(Boolean));
+    label(items);
+    // Cut the list into walls of four to nine tiles, as even as possible.
+    var parts = Math.ceil(items.length / 9), start = 0;
+    for (var c = 0; c < parts; c++) {
+      var n = Math.floor(items.length / parts) + (c < items.length % parts ? 1 : 0);
+      if (n < 4) break;
+      var grid = document.createElement("div"); grid.className = "bento rise";
+      for (var i = 0; i < n; i++) (function (i, at0) {
+        var it = items[at0], d = D[n][i], m = M[n][i], b = document.createElement("button"), media;
         b.type = "button"; b.className = "tile";
         b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
         if (it.type === "video") {
@@ -395,9 +407,35 @@
           media = document.createElement("img");
           media.loading = "lazy"; media.alt = "";
           media.src = "../" + (d[2] * d[3] > 1 ? it.full : it.thumb);
+          if (it.type === "pdf") media.style.objectPosition = "50% 0";
         }
         b.appendChild(media);
-        var rest = items.length - n;
+        b.setAttribute("aria-label", "Enlarge " + it.label);
+        b.addEventListener("click", function () { set = items; view.showModal(); showAt(at0); });
+        grid.appendChild(b);
+      })(i, start + i);
+      start += n;
+      wall.appendChild(grid); watch(grid);
+    }
+  }
+  // After the three sections: every collection as its own wall, under its name.
+  var NAMES = { "self-care": "Self Care Hoodies", "we-can-talk": "We Can Talk About It", "pure-bliss-hats": "Pure Bliss" };
+  function collections(wall, all) {
+    wall.dataset.collections.split(" ").forEach(function (slug) {
+      var items = all.filter(function (it) { return it.collectionSlug === slug && it.type !== "pdf"; }).map(function (it) {
+        var c = {}; for (var k in it) c[k] = it[k]; if (NAMES[slug]) c.collectionTitle = NAMES[slug]; return c;
+      });
+      if (items.length < 4) return;
+      label(items);
+      var n = Math.min(9, items.length), rest = items.length - n, group = document.createElement("div"), grid = document.createElement("div");
+      group.className = "group rise"; grid.className = "bento";
+      var h = document.createElement("h3"); h.textContent = items[0].collectionTitle; group.appendChild(h);
+      for (var i = 0; i < n; i++) (function (i) {
+        var it = items[i], d = D[n][i], m = M[n][i], b = document.createElement("button"), img = document.createElement("img");
+        b.type = "button"; b.className = "tile";
+        b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+        img.loading = "lazy"; img.alt = ""; img.src = "../" + (d[2] * d[3] > 1 ? it.full : it.thumb);
+        b.appendChild(img);
         if (i === n - 1 && rest > 0) {
           var more = document.createElement("span"); more.className = "more"; more.textContent = "+" + rest + " more"; b.appendChild(more);
           b.setAttribute("aria-label", "See all " + items.length + " from " + it.collectionTitle);
@@ -408,8 +446,21 @@
       group.appendChild(grid); wall.appendChild(group); watch(group);
     });
   }
+  function strip(all) {
+    var run = document.querySelector("#strip .run"), items = PICK.strip.map(function (i) { return all[i]; }).filter(Boolean);
+    label(items);
+    for (var pass = 0; pass < 2; pass++) items.forEach(function (it) {
+      var img = document.createElement("img");
+      img.src = "../" + (it.thumb || it.poster); img.width = 560; img.height = 700;
+      img.alt = pass ? "" : it.label; if (pass) img.setAttribute("aria-hidden", "true");
+      run.appendChild(img);
+    });
+    run.style.setProperty("--secs", items.length * 5 + "s");
+  }
   fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
+    strip(all);
     document.querySelectorAll("[data-wall]").forEach(function (w) { build(w, all); });
+    document.querySelectorAll("[data-collections]").forEach(function (w) { collections(w, all); });
   });
 })();
 </script>
