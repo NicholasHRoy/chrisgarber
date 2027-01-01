@@ -6,6 +6,8 @@ nicholasroy.me — see note below).
 - `docs/` — the static site (Netlify publish directory, set in `netlify.toml`)
 - `scripts/build-media.mjs` — regenerates `docs/assets` + `docs/data/media.json` from `raw-media/`
 - `raw-media/` — original source photos/videos/PDFs (gitignored, local only)
+- `docs/toocute/spin/` — the "Spin a fit" wheels on the TooCute page: `spin.js`, `spin.css`, and the cut-out pieces in `img/`
+- `scripts/build-spin-pieces.py` — remakes those cut-outs from the tech-pack PDFs and flat-lay photos already in `docs/assets`
 
 > Not hosted on GitHub Pages: this account's user site (`nicholashroy.github.io`)
 > has `nicholasroy.me` as its custom domain, and GitHub Pages redirects the
