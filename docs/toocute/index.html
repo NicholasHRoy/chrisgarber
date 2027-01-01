@@ -50,17 +50,23 @@
   h1, h2 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
   h1 { font-size: clamp(2.7rem, 8.6vw, 7.25rem); max-width: 13ch; }
   h2 { font-size: clamp(2.3rem, 6.6vw, 5.25rem); max-width: 14ch; }
+  h1 .mark { display: inline-block; width: auto; height: 1.18em; margin: -0.2em 0.04em -0.12em; vertical-align: -0.28em; object-fit: contain; }
+  @media (min-width: 56rem) { h1 { max-width: none; font-size: clamp(3.5rem, 7.4vw, 7rem); } }
   .lede { font-size: clamp(1.125rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 34rem; text-wrap: pretty; }
   h1 em, h2 em { font-style: normal; color: var(--pink); }
 
   /* 1. Models */
   .one { padding-top: var(--head-h); }
-  .strip { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); overflow: hidden; }
-  .strip .run { display: flex; gap: 3px; width: max-content; animation: drift var(--secs, 90s) linear infinite; }
-  .strip:hover .run { animation-play-state: paused; }
-  .strip img { width: clamp(9rem, 17vw, 15rem); height: auto; aspect-ratio: 4 / 5; flex: none; object-position: 50% 25%; background: #e9e2d9; }
-  @keyframes drift { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .strip .run { animation: none; } }
+  .strip { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); container-type: inline-size; }
+  .strip .bento { --cols: 10; --gap: 3px; }
+  .strip .tile { border-radius: 0; perspective: 60rem; }
+  .strip .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1); }
+  .strip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .strip .face.back { transform: rotateY(180deg); }
+  .strip .tile.turned .inner { transform: rotateY(180deg); }
+  .strip .tile.up .face.back { transform: rotateX(180deg); }
+  .strip .tile.up.turned .inner { transform: rotateX(180deg); }
+  @media (max-width: 46rem) { .strip .bento { --cols: 5; } }
   .one .lede { margin-top: 1.5rem; color: var(--muted); }
   .walls { margin-top: clamp(2.5rem, 6vw, 5rem); }
 
@@ -188,9 +194,9 @@
 <main id="top">
 
   <section class="one">
-    <div class="strip" id="strip" aria-label="TooCute photos"><div class="run"></div></div>
+    <div class="strip" id="strip"><div class="bento"></div></div>
     <div class="wrap">
-      <h1>Streetwear designed to be <em>too cute</em> for negativity.</h1>
+      <h1>Streetwear designed to be <img class="mark" src="logo.png" width="516" height="198" alt="TooCute"> for negativity.</h1>
       <p class="lede">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
       <div class="walls" data-wall="one"></div>
     </div>
@@ -446,16 +452,44 @@
       group.appendChild(grid); wall.appendChild(group); watch(group);
     });
   }
+  // The header wall: ten tiles on ten columns (five on phones). Each tile has two faces and
+  // flips to a photo that is not showing anywhere else on the wall.
+  var HD = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[6,1,1,1],[7,1,1,2],[8,1,2,2],[10,1,1,1],[4,2,1,1],[5,2,2,1],[10,2,1,1]];
+  var HM = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[4,2,1,1],[5,3,1,2],[3,3,2,2],[5,2,1,1],[1,4,1,1],[1,3,2,1],[2,4,1,1]];
   function strip(all) {
-    var run = document.querySelector("#strip .run"), items = PICK.strip.map(function (i) { return all[i]; }).filter(Boolean);
+    var host = document.getElementById("strip"), grid = host.querySelector(".bento");
+    var items = PICK.strip.map(function (i) { return all[i]; }).filter(Boolean), n = Math.min(HD.length, items.length);
     label(items);
-    for (var pass = 0; pass < 2; pass++) items.forEach(function (it) {
-      var img = document.createElement("img");
-      img.src = "../" + (it.thumb || it.poster); img.width = 560; img.height = 700;
-      img.alt = pass ? "" : it.label; if (pass) img.setAttribute("aria-hidden", "true");
-      run.appendChild(img);
-    });
-    run.style.setProperty("--secs", items.length * 5 + "s");
+    var showing = [], tiles = [];
+    function src(it, big) { return "../" + (big && it.full ? it.full : it.thumb || it.poster); }
+    for (var i = 0; i < n; i++) (function (i) {
+      var d = HD[i], m = HM[i], big = d[2] * d[3] > 1, b = document.createElement("button"), inner = document.createElement("span");
+      b.type = "button"; b.className = "tile" + (i % 3 === 1 ? " up" : "");
+      b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+      inner.className = "inner";
+      var faces = [0, 1].map(function (k) {
+        var f = document.createElement("span"), img = document.createElement("img");
+        f.className = "face" + (k ? " back" : ""); img.alt = ""; f.appendChild(img); inner.appendChild(f); return img;
+      });
+      faces[0].src = src(items[i], big); showing[i] = i;
+      b.appendChild(inner);
+      b.setAttribute("aria-label", "Enlarge " + items[i].label);
+      b.addEventListener("click", function () { set = items; view.showModal(); showAt(showing[i]); });
+      grid.appendChild(b);
+      tiles.push({ el: b, faces: faces, big: big, side: 0 });
+    })(i);
+    if (still || items.length <= n) return;
+    var last = -1, seen = true;
+    if (io) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; }).observe(host);
+    setInterval(function () {
+      if (!seen || document.hidden || view.open) return;
+      var t; do { t = Math.floor(Math.random() * n); } while (t === last);
+      var free = items.map(function (_, k) { return k; }).filter(function (k) { return showing.indexOf(k) < 0; });
+      var next = free[Math.floor(Math.random() * free.length)], tile = tiles[t], img = tile.faces[1 - tile.side];
+      function turn() { tile.side = 1 - tile.side; tile.el.classList.toggle("turned"); showing[t] = next; tile.el.setAttribute("aria-label", "Enlarge " + items[next].label); }
+      last = t; img.onload = turn; img.src = src(items[next], tile.big);
+      if (img.complete && img.naturalWidth) { img.onload = null; turn(); }
+    }, 2400);
   }
   fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
     strip(all);
