@@ -10,7 +10,7 @@
     --paper: #faf6f1; --ink: #17130f; --muted: #6a625a; --pink: #f00f0f; --pink-ink: #ffffff;
     --night: #14110f; --on-night: #f7f1ea; --night-muted: #b5aca2;
     --leaf: #173d2a; --on-leaf: #f1f6ec; --leaf-muted: #b9cdb6; --sprout: #8fe07a;
-    --pad: clamp(1.25rem, 5vw, 4.5rem); --head-h: 4rem;
+    --pad: clamp(1rem, 2.2vw, 2rem); --head-h: 4rem;
     --display: "Helvetica Neue", "Arial Nova", Arial, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -40,51 +40,109 @@
   .acts { display: flex; align-items: center; gap: clamp(0.9rem, 3vw, 1.6rem); }
   .txt { color: inherit; font-weight: 600; font-size: 0.9375rem; text-decoration: none; padding: 0.6rem 0; }
   .txt:hover { color: var(--pink); }
+  button.txt { border: 0; background: none; cursor: pointer; font-family: inherit; }
   .btn.line { background: none; color: var(--on-night); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-night) 45%, transparent); }
   .btn.line:hover { background: var(--on-night); color: var(--night); }
   .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
   :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
   section { padding: clamp(4.5rem, 11vw, 9rem) var(--pad); }
-  .wrap { max-width: 82rem; margin: 0 auto; }
+  .wrap { max-width: 100rem; margin: 0 auto; }
   h1, h2 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
-  h1 { font-size: clamp(2.7rem, 8.6vw, 7.25rem); max-width: 13ch; }
-  h2 { font-size: clamp(2.3rem, 6.6vw, 5.25rem); max-width: 14ch; }
+  h1 { font-size: clamp(2.3rem, 7.4vw, 4rem); max-width: 13ch; }
+  h2 { font-size: clamp(2rem, 6vw, 3.75rem); max-width: 14ch; }
+  h1 .mark { display: inline-block; width: auto; height: 1.18em; margin: -0.25em 0.02em -0.2em; vertical-align: -0.08em; object-fit: contain; }
+  @media (min-width: 56rem) { h1 { max-width: none; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.08; } }
   .lede { font-size: clamp(1.125rem, 1.9vw, 1.4rem); line-height: 1.45; max-width: 34rem; text-wrap: pretty; }
   h1 em, h2 em { font-style: normal; color: var(--pink); }
 
   /* 1. Models */
   .one { padding-top: var(--head-h); }
-  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); }
-  .strip img { aspect-ratio: 4 / 5; object-position: 50% 25%; background: #e9e2d9; }
-  @media (max-width: 46rem) { .strip { grid-template-columns: repeat(3, 1fr); } .strip img:nth-child(n+4) { display: none; } }
+  /* Collections, oldest to newest: one slide each, all the same size, scrolled sideways */
+  .strip { margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); container-type: inline-size; }
+  .strip .bento { --cols: 10; --gap: 3px; }
+  .strip .tile { border-radius: 0; }
+  @media (max-width: 46rem) { .strip .bento { --cols: 5; } }
+  #browse { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; overflow-y: auto; }
+  .browse-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem var(--pad) 0.2rem; }
+  .browse-head h2 { font-size: 1.5rem; letter-spacing: -0.03em; max-width: none; }
+  .colls { padding-bottom: 2rem; }
+  .cnav { display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem calc(var(--pad) - 0.6rem); }
+  .ctabs { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .ctabs::-webkit-scrollbar, .track::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 2.5rem; padding: 0 0.1rem; margin: 0 0.6rem; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; font-size: 0.875rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .chip small { font-size: 0.75rem; font-weight: 500; margin-right: 0.4rem; font-variant-numeric: tabular-nums; }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-current="true"] { color: var(--ink); border-bottom-color: var(--pink); }
+  .arrow { flex: none; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: none; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .arrow:hover { background: var(--ink); color: var(--paper); }
+  .arrow:disabled { opacity: 0.25; cursor: default; background: none; color: inherit; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; container-type: inline-size; }
+  .slide .bento { --cols: 10; --gap: 3px; }
+  .slide .tile { border-radius: 0; }
+  .slide .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 0.8rem var(--pad) 0; }
+  .slide .cap h2 { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; max-width: none; }
+  .slide .cap span { color: var(--muted); font-size: 0.9375rem; }
+  .more-link { margin-left: auto; min-height: 2.5rem; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 600; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
+  .more-link:hover { color: var(--pink); }
+  @media (max-width: 46rem) { .slide .bento { --cols: 4; } }
+  .flip { perspective: 60rem; }
+  .flip .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1); }
+  .flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .flip .face.back { transform: rotateY(180deg); }
+  .flip.turned .inner { transform: rotateY(180deg); }
+  .flip.up .face.back { transform: rotateX(180deg); }
+  .flip.up.turned .inner { transform: rotateX(180deg); }
+  .tile.stack { overflow: visible; }
+  .tile.stack .open { overflow: hidden; border-radius: inherit; }
+  .tile .name {
+    position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; gap: 0.75rem;
+    padding: 2rem 0.7rem 0.55rem; border-radius: 0 0 6px 6px; background: linear-gradient(transparent, rgba(12, 10, 9, 0.7));
+    color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; pointer-events: none;
+  }
+  .tile .name b { font-weight: 500; opacity: 0.8; margin-left: auto; font-variant-numeric: tabular-nums; }
+  .tile.stack .buy { opacity: 1; translate: 0 0; }
   .one .lede { margin-top: 1.5rem; color: var(--muted); }
+  @media (min-width: 56rem) { .one .lede { max-width: none; } }
   .walls { margin-top: clamp(2.5rem, 6vw, 5rem); }
 
   /* Tile walls: one per collection, mixed tile sizes on a square grid */
-  .walls { display: grid; gap: clamp(2rem, 4.5vw, 3.75rem); container-type: inline-size; }
+  .walls { display: grid; gap: 4px; container-type: inline-size; }
+  .byc { gap: clamp(2rem, 4.5vw, 3.75rem); margin-top: 0; }
   .group { display: grid; gap: 0.7rem; }
   .group h3 { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
-  .two .group h3 { color: var(--night-muted); }
-  .three .group h3 { color: var(--leaf-muted); }
+  .tile .more {
+    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 17, 15, 0.55);
+    color: #fff; font-weight: 700; font-size: clamp(1rem, 2.4cqw, 1.6rem); letter-spacing: -0.01em;
+  }
   .bento {
-    --cols: 6; --gap: clamp(0.4rem, 1.1cqw, 0.9rem);
+    --cols: 6; --gap: 4px;
     display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
     grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
   }
   .tile {
     position: relative; grid-column: var(--dc) / span var(--dw); grid-row: var(--dr) / span var(--dh);
-    padding: 0; border: 0; border-radius: clamp(0.5rem, 1.2cqw, 1rem); overflow: hidden; background: #e9e2d9; cursor: zoom-in;
+    padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #e9e2d9; cursor: zoom-in;
   }
   .two .tile { background: #25201c; }
   .three .tile { background: #0f2a1c; }
+  .tile .open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .tile .buy {
+    position: absolute; left: 0.7rem; bottom: 0.55rem; z-index: 1; max-width: calc(100% - 4rem);
+    color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em;
+    text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    opacity: 0; translate: 0 0.3rem; transition: opacity 0.2s, translate 0.2s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tile:hover .buy, .tile:focus-within .buy { opacity: 1; translate: 0 0; }
+  .tile .buy:hover { text-decoration-thickness: 2px; }
+  @media (hover: none) { .tile .buy { opacity: 1; translate: 0 0; } }
+  #view .cap a { color: #fff; font-weight: 600; margin-left: 0.75rem; }
   .tile img, .tile video { object-position: 50% 28%; transition: scale 0.5s ease; }
   .tile:hover img, .tile:hover video { scale: 1.04; }
-  .tile .more {
-    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 17, 15, 0.55);
-    color: #fff; font-weight: 700; font-size: clamp(1rem, 2.4cqw, 1.6rem); letter-spacing: -0.01em;
-  }
   @media (max-width: 46rem) {
+    .tile.wide-only { display: none; }
     .bento { --cols: 4; }
     .tile { grid-column: var(--mc) / span var(--mw); grid-row: var(--mr) / span var(--mh); }
   }
@@ -94,12 +152,13 @@
   .two .cols { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
   @media (min-width: 56rem) { .two .cols { grid-template-columns: 1.1fr 1fr; } }
   .two .lede { color: var(--night-muted); }
-  .two .walls { margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
 
   /* 3. Green line */
   .three { background: var(--leaf); color: var(--on-leaf); }
   .three h2 em { color: var(--sprout); }
   .three .lede { margin-top: 1.5rem; color: var(--leaf-muted); }
+  h2 .globe { display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.07em; vertical-align: baseline; }
+  @media (min-width: 56rem) { .three h2 { max-width: none; text-wrap: wrap; } .three .lede { max-width: 62rem; } }
 
   footer { padding: 2.5rem var(--pad) 3rem; background: var(--leaf); color: var(--leaf-muted); font-size: 0.875rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--on-leaf) 22%, transparent); }
@@ -113,8 +172,10 @@
   .acts .ico:hover { color: var(--pink); }
   .acts .ico svg { width: 1.35rem; height: 1.35rem; }
   .acts .ico + .ico { margin-left: calc(clamp(0.9rem, 3vw, 1.6rem) * -0.6); }
+  .ico svg { overflow: visible; }
+  @media (max-width: 34rem) { .acts .ico.wide { display: none; } }
   @media (max-width: 23rem) { .top .txt { display: none; } }
-  @media (max-width: 30rem) { .acts { gap: 0.55rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
+  @media (max-width: 30rem) { .txt { font-size: 0.875rem; } .acts { gap: 0.6rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
   .social .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; margin: 0 -0.6rem; }
   .social .ico svg { width: 1.45rem; height: 1.45rem; }
 
@@ -125,6 +186,31 @@
     html { scroll-behavior: auto; }
     .rise { opacity: 1; translate: none; transition: none; }
   }
+
+  /* Socials and contact, in a floating bubble */
+  .bubble { position: fixed; right: clamp(0.9rem, 2.5vw, 1.75rem); bottom: clamp(0.9rem, 2.5vw, 1.75rem); z-index: 9; display: grid; justify-items: end; gap: 0.6rem; }
+  .bubble-btn { width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--pink); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.28); transition: transform 0.2s; }
+  .bubble-btn:hover { transform: scale(1.06); }
+  .bubble-btn svg { width: 1.6rem; height: 1.6rem; }
+  .bubble-menu { display: grid; min-width: 11.5rem; padding: 0.4rem; border-radius: 1rem; background: var(--paper); color: var(--ink); box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.3); }
+  .bubble-menu[hidden] { display: none; }
+  .bubble-menu a, .bubble-menu button { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; padding: 0 0.8rem; border: 0; border-radius: 0.7rem; background: none; color: inherit; font: inherit; font-weight: 600; font-size: 0.9375rem; text-decoration: none; text-align: left; cursor: pointer; }
+  .bubble-menu a:hover, .bubble-menu button:hover { background: var(--ink); color: var(--paper); }
+  .bubble-menu svg { width: 1.25rem; height: 1.25rem; flex: none; }
+
+  /* About a collection */
+  #about { width: min(64rem, calc(100vw - 1.5rem)); }
+  .about-in { display: grid; gap: 1.1rem; padding: clamp(1.25rem, 4vw, 2rem); }
+  .ameta { color: var(--muted); margin-top: 0.3rem; }
+  .atext { max-width: 40rem; }
+  .atext:empty, .apieces:empty { display: none; }
+  .apieces { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .apieces::before { content: "In the shop"; flex-basis: 100%; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+  .apieces a { display: inline-flex; align-items: center; min-height: 2.5rem; color: inherit; font-weight: 600; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
+  .apieces a:hover { color: var(--pink); }
+  .agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 4px; }
+  .agrid button { padding: 0; border: 0; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: #e9e2d9; cursor: zoom-in; }
+  .agrid img { object-position: 50% 28%; }
 
   /* Full-size viewer */
   #view { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; background: rgba(12, 10, 9, 0.94); color: #fff; box-shadow: none; }
@@ -178,9 +264,8 @@
 <header class="top">
   <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute"></a>
   <nav class="acts">
+    <button class="txt" type="button" data-browse>Collections</button>
     <a class="txt" href="https://www.toocutecollections.com">Shop</a>
-    <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-    <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
     <button class="btn" type="button" data-contact>Contact</button>
   </nav>
 </header>
@@ -188,18 +273,11 @@
 <main id="top">
 
   <section class="one">
-    <div class="strip">
-      <img src="../assets/img/love-collection/thumb/tclc-final-3.jpg" width="560" height="700" alt="Model in a black TooCute graphic tee in front of crates of pink flowers">
-      <img src="../assets/img/let-it-go/thumb/final-chris-insta.jpg" width="560" height="700" alt="Smiling model in a white Let It Go tee among pink flowers">
-      <img src="../assets/img/love-collection/thumb/tclc-final-16.jpg" width="560" height="700" alt="Model reclining in a pink and red mohair sweater">
-      <img src="../assets/img/self-care/thumb/selfcarehoodies-2-rounded.jpg" width="700" height="700" alt="Model reading on the grass in a sky-blue Self Care hoodie">
-      <img src="../assets/img/love-collection/thumb/tclc-final-22.jpg" width="560" height="700" alt="Two models in matching mohair sweaters">
-      <img src="../assets/img/pure-bliss-hats/thumb/pb1.jpg" width="560" height="700" alt="Model in a black Pure Bliss cap and a floral shirt">
-    </div>
+    <div class="strip" id="strip"><div class="bento"></div></div>
     <div class="wrap">
-      <h1 class="rise">Streetwear designed to be <em>too cute</em> for negativity.</h1>
-      <p class="lede rise">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
-      <div class="walls" data-wall="love-collection self-care we-can-talk pure-bliss-hats let-it-go unown-tees collection-one"></div>
+      <h1>Streetwear designed to be <img class="mark" src="logo.png" width="516" height="198" alt="TooCute"> for negativity.</h1>
+      <p class="lede">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
+      <div class="walls" data-wall="one"></div>
     </div>
   </section>
 
@@ -233,10 +311,9 @@
 
   <section class="two">
     <div class="wrap">
-      <div class="walls" data-wall="cut-n-sew"></div>
       <div class="cols">
-        <h2 class="rise">High-quality, handcrafted clothing.</h2>
-        <div class="rise">
+        <h2>High-quality, handcrafted clothing.</h2>
+        <div>
           <p class="lede">You feel best when you look your best. TooCute's unique, high-quality threads will make you feel comfortable and confident in your community. Choose from any of our designs, or commission your own custom piece.</p>
           <div class="row">
             <button class="btn pink" type="button" data-contact="commission">Commission a piece</button>
@@ -244,14 +321,15 @@
           </div>
         </div>
       </div>
+      <div class="walls" data-wall="two"></div>
     </div>
   </section>
 
   <section class="three">
     <div class="wrap">
-      <h2 class="rise">Your good vibes <em>protect the planet.</em></h2>
-      <p class="lede rise">Take pride, like we do, in wearing sustainably sourced materials. Whether it is new fabric or an upcycled custom piece, we push the envelope on sustainable fashion.</p>
-      <div class="walls" data-wall="they-bury-us"></div>
+      <h2>Your good vibes <em>protect the planet</em><img class="globe" src="globe.png" width="256" height="256" alt="."></h2>
+      <p class="lede">Take pride, like we do, in wearing sustainably sourced materials. Whether it is new fabric or an upcycled custom piece, we push the envelope on sustainable fashion.</p>
+      <div class="walls" data-wall="three"></div>
     </div>
   </section>
 
@@ -264,10 +342,50 @@
       <a href="https://www.toocutecollections.com">Shop</a>
       <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
       <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a class="ico" href="https://www.youtube.com/@toocutecollections" aria-label="TooCute on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
     </nav>
     <span>© <span id="yr">2027</span> TooCute · Sacramento, CA</span>
   </div>
 </footer>
+
+<div class="bubble" id="bubble">
+  <div class="bubble-menu" id="bubble-menu" hidden>
+    <a href="https://www.instagram.com/toocutecollections/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a href="https://www.tiktok.com/@toocutecollections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+    <a href="https://www.youtube.com/@toocutecollections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+    <button type="button" data-contact><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 7 9-7"/></svg>Contact us</button>
+  </div>
+  <button class="bubble-btn" type="button" id="bubble-btn" aria-expanded="false" aria-controls="bubble-menu" aria-label="Socials and contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.400 2.900 5.900L4 21.500l4.600-2.100c1.100.300 2.200.500 3.400.500 5.500 0 10-3.800 10-8.400S17.500 3 12 3z"/></svg>
+  </button>
+</div>
+
+<dialog id="browse" aria-labelledby="btitle">
+  <div class="browse-head">
+    <h2 id="btitle">Collections</h2>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+  </div>
+  <div class="colls" id="colls">
+      <div class="cnav">
+        <button class="arrow" type="button" id="cprev" aria-label="Earlier collection">‹</button>
+        <div class="ctabs" id="chips"></div>
+        <button class="arrow" type="button" id="cnext" aria-label="Later collection">›</button>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="Collections, oldest to newest"></div>
+    </div>
+</dialog>
+
+<dialog id="about" aria-labelledby="atitle">
+  <div class="about-in">
+    <div class="dhead">
+      <div><h2 id="atitle"></h2><p class="ameta" id="ameta"></p></div>
+      <button class="x" type="button" aria-label="Close" data-close>×</button>
+    </div>
+    <p class="atext" id="atext"></p>
+    <div class="apieces" id="apieces"></div>
+    <div class="agrid" id="agrid"></div>
+  </div>
+</dialog>
 
 <dialog id="view" aria-label="Photo viewer">
   <span class="cap"></span>
@@ -370,12 +488,90 @@
     8: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,1,1],[4,3,1,1],[1,4,2,1],[3,4,2,1]],
     9: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,2,1],[1,4,1,1],[2,4,1,1],[3,4,2,2],[1,5,2,1]]
   };
-  // Which pieces lead each wall; the rest follow in their own order.
-  var LEAD = { "cut-n-sew": ["img-0394", "img-0899", "img-3404", "img-0439", "img-0267", "img-9429", "img-0960", "img-0764", "img-5095"],
-               "they-bury-us": ["img-5377-2", "img-5354-2", "img-5391-2"] };
+  // Which photos and clips go where, by their number in data/media.json. Chosen in the photo sorter.
+  var PICK = {
+    one: [9, 23, 31, 43, 49, 56, 103, 111],
+    // A list inside the list is one tile that flips through its photos and clips.
+    two: [
+      { name: "Custom up-cycled buckets", ids: [138, 139, 140, 141, 142, 77] },
+      146, 147,
+      { ids: [82, 80, 81, 83] },
+      { name: "Tech packs", ids: [42, 61, 87, 113, 135] },
+      130, 132, 84,
+      149, 85,
+      { ids: [133, 134, 148] },
+      86, 144, 145, 143
+    ],
+    header: [1, 2, 4, 11, 15, 22, 24, 27, 30, 32, 45, 46, 53, 57, 75, 90, 95, 96, 99, 109],
+    three: [
+      { piece: "blue-cap", ids: [73, 74] },
+      19, 21,
+      { piece: "tbu-tee", ids: [72, 71, 70] },
+      { piece: "brown-cap", ids: [75, 76] },
+      { name: "Pure Bliss hats", ids: [36, 37, 28, 35, 33, 34, 29] },
+      { name: "TooCute beanies", ids: [38, 39, 40, 41] },
+      48, 59
+    ]
+  };
 
-  // Collection names as the shop's archive gives them.
-  var NAMES = { "self-care": "Self Care Hoodies", "we-can-talk": "We Can Talk About It", "pure-bliss-hats": "Pure Bliss" };
+  // Pieces in the shop, and which photos show each one. Chosen in the photo sorter.
+  var PIECES = {
+    "blue-cap": { name: "Royal Blue Save The Soil Trucker Cap", url: "https://www.toocutecollections.com/shop/p/royalbluetruckerhat" },
+    "brown-cap": { name: "Cream-Brown Save The Soil Trucker Cap", url: "https://www.toocutecollections.com/shop/p/creambrowntruckerhat" },
+    "tbu-tee": { name: "They Bury Us Tee", url: "https://www.toocutecollections.com/shop/p/theyburyustee" }
+  };
+  var TAG = {};
+  function pieceOf(it) { return PIECES[TAG[it.n]] || null; }
+  // A tile: a frame holding a button that opens the photo and, for a tagged photo, a link to its piece.
+  function frame(it, d, m, onOpen) {
+    var w = document.createElement("div"), b = document.createElement("button"), p = pieceOf(it);
+    w.className = "tile"; b.type = "button"; b.className = "open";
+    w.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+    b.addEventListener("click", onOpen); w.appendChild(b);
+    if (p && p.url) { var a = document.createElement("a"); a.className = "buy"; a.href = p.url; a.textContent = p.name; w.appendChild(a); }
+    return { wrap: w, btn: b };
+  }
+  // Two faces inside a holder. show(item) puts it on the hidden face and turns the tile over.
+  function flipper(holder, tileEl, big) {
+    var inner = document.createElement("span"), side = 0, faces = [0, 1].map(function (k) {
+      var f = document.createElement("span"); f.className = "face" + (k ? " back" : ""); inner.appendChild(f); return f;
+    });
+    inner.className = "inner"; holder.appendChild(inner); tileEl.classList.add("flip");
+    function media(it) {
+      var el;
+      if (it.type === "video") {
+        el = document.createElement("video"); el.muted = true; el.loop = true; el.playsInline = true; el.preload = "metadata";
+        el.poster = "../" + it.poster; el.src = "../" + it.clip;
+      } else {
+        el = document.createElement("img"); el.alt = ""; el.src = "../" + (big && it.full ? it.full : it.thumb || it.poster);
+        if (it.type === "pdf") el.style.objectPosition = "50% 0";
+      }
+      return el;
+    }
+    function start(el) { if (el.tagName === "VIDEO" && !still) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } }
+    return {
+      first: function (it) { var el = media(it); faces[0].replaceChildren(el); return el; },
+      show: function (it, done) {
+        var el = media(it), old = faces[side].firstChild, target = faces[1 - side];
+        function turn() {
+          target.replaceChildren(el); start(el); side = 1 - side; tileEl.classList.toggle("turned");
+          setTimeout(function () { if (old && old.tagName === "VIDEO") old.pause(); }, 900);
+          if (done) done();
+        }
+        if (el.tagName === "IMG" && !(el.complete && el.naturalWidth)) { el.onload = turn; el.onerror = function () {}; } else turn();
+      }
+    };
+  }
+  // Keep photos of the same piece next to each other.
+  function together(items) {
+    var out = [], used = [];
+    items.forEach(function (it, k) {
+      if (used[k]) return; out.push(it); used[k] = true;
+      var t = TAG[it.n]; if (!t) return;
+      items.forEach(function (o, j) { if (!used[j] && TAG[o.n] === t) { out.push(o); used[j] = true; } });
+    });
+    return out;
+  }
   var view = document.getElementById("view"), stage = view.querySelector(".stage"), cap = view.querySelector(".cap"), set = [], at = 0;
   function showAt(i) {
     at = (i + set.length) % set.length;
@@ -384,6 +580,8 @@
     else { el = document.createElement("img"); el.src = "../" + it.full; el.alt = it.label; }
     stage.replaceChildren(el);
     cap.textContent = it.collectionTitle + " · " + (at + 1) + " of " + set.length;
+    var p = pieceOf(it);
+    if (p && p.url) { var a = document.createElement("a"); a.href = p.url; a.textContent = "Shop the " + p.name; cap.appendChild(a); }
   }
   view.querySelector(".prev").addEventListener("click", function () { showAt(at - 1); });
   view.querySelector(".next").addEventListener("click", function () { showAt(at + 1); });
@@ -395,49 +593,244 @@
     if (ev.key === "ArrowRight") showAt(at + 1);
   });
 
-  function stem(it) { return (it.clip || it.full).split("/").pop().replace(/\.[a-z0-9]+$/, ""); }
-  function build(wall, all) {
-    wall.dataset.wall.split(" ").forEach(function (slug) {
-      var items = all.filter(function (it) { return it.collectionSlug === slug && it.type !== "pdf"; });
-      if (items.length < 4) return;
-      if (NAMES[slug]) items.forEach(function (it) { it.collectionTitle = NAMES[slug]; });
-      var lead = LEAD[slug] || [];
-      items.sort(function (a, b) {
-        var x = lead.indexOf(stem(a)), y = lead.indexOf(stem(b));
-        return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
-      });
-      items.forEach(function (it, i) { it.label = it.collectionTitle + (it.type === "video" ? " clip " : " photo ") + (i + 1); });
-      var n = Math.min(9, items.length), group = document.createElement("div"), grid = document.createElement("div");
-      group.className = "group rise";
-      var h = document.createElement("h3"); h.textContent = items[0].collectionTitle; group.appendChild(h);
-      grid.className = "bento";
-      for (var i = 0; i < n; i++) (function (i) {
-        var it = items[i], d = D[n][i], m = M[n][i], b = document.createElement("button"), media;
-        b.type = "button"; b.className = "tile";
-        b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
-        if (it.type === "video") {
-          media = document.createElement("video");
-          media.muted = true; media.loop = true; media.playsInline = true; media.preload = "none";
-          media.poster = "../" + it.poster; media.src = "../" + it.clip;
-          if (play) play.observe(media);
-        } else {
-          media = document.createElement("img");
-          media.loading = "lazy"; media.alt = "";
-          media.src = "../" + (d[2] * d[3] > 1 ? it.full : it.thumb);
-        }
-        b.appendChild(media);
-        var rest = items.length - n;
-        if (i === n - 1 && rest > 0) {
-          var more = document.createElement("span"); more.className = "more"; more.textContent = "+" + rest + " more"; b.appendChild(more);
-          b.setAttribute("aria-label", "See all " + items.length + " from " + it.collectionTitle);
-        } else b.setAttribute("aria-label", "Enlarge " + it.label);
-        b.addEventListener("click", function () { set = items; view.showModal(); showAt(i); });
-        grid.appendChild(b);
-      })(i);
-      group.appendChild(grid); wall.appendChild(group); watch(group);
+  function label(items) {
+    var seen = {};
+    items.forEach(function (it) {
+      var kind = it.type === "video" ? " clip " : it.type === "pdf" ? " tech pack " : " photo ", k = it.collectionTitle + kind;
+      seen[k] = (seen[k] || 0) + 1; it.label = k + seen[k];
     });
   }
+  // Spread the clips through the wall so they are not all at the end.
+  function mix(items) {
+    var v = items.filter(function (it) { return it.type === "video"; }), p = items.filter(function (it) { return it.type !== "video"; });
+    if (!v.length || !p.length) return items;
+    var out = [], n = items.length, vi = 0, pi = 0;
+    for (var k = 0; k < n; k++) {
+      if (vi < v.length && (pi >= p.length || vi * n <= k * v.length)) out.push(v[vi++]); else out.push(p[pi++]);
+    }
+    return out;
+  }
+  function build(wall, all) {
+    // Each entry becomes a slot: one item, or several that share a flipping tile.
+    var slots = (PICK[wall.dataset.wall] || []).map(function (e) {
+      var ids = typeof e === "number" ? [e] : e.ids, items = ids.map(function (i) { return all[i]; }).filter(Boolean);
+      return { items: items, name: e.name || "", piece: e.piece ? PIECES[e.piece] : null };
+    }).filter(function (sl) { return sl.items.length; });
+    var flat = []; slots.forEach(function (sl) { sl.items.forEach(function (it) { flat.push(it); }); });
+    label(flat);
+    var parts = Math.ceil(slots.length / 9), start = 0, turn = 0;
+    for (var c = 0; c < parts; c++) {
+      var n = Math.floor(slots.length / parts) + (c < slots.length % parts ? 1 : 0);
+      if (n < 4) break;
+      var grid = document.createElement("div"); grid.className = "bento rise";
+      for (var i = 0; i < n; i++) (function (sl, d, m) {
+        var big = d[2] * d[3] > 1, shown = 0, it = sl.items[0], many = sl.items.length > 1;
+        var f = frame(it, d, m, function () {
+          if (many) { set = sl.items; view.showModal(); showAt(shown); } else { set = flat; view.showModal(); showAt(flat.indexOf(it)); }
+        }), b = f.btn, p = sl.piece || pieceOf(it);
+        if (!many) {
+          var media;
+          if (it.type === "video") {
+            media = document.createElement("video");
+            media.muted = true; media.loop = true; media.playsInline = true; media.preload = "none";
+            media.poster = "../" + it.poster; media.src = "../" + it.clip;
+            if (play) play.observe(media);
+          } else {
+            media = document.createElement("img"); media.loading = "lazy"; media.alt = "";
+            media.src = "../" + (big ? it.full : it.thumb);
+            if (it.type === "pdf") media.style.objectPosition = "50% 0";
+          }
+          b.appendChild(media);
+          b.setAttribute("aria-label", "Enlarge " + it.label);
+        } else {
+          f.wrap.classList.add("stack"); if (turn++ % 2) f.wrap.classList.add("up");
+          var fl = flipper(b, f.wrap, big), firstEl = fl.first(it), seen = false, title = sl.name || (p && p.name) || it.collectionTitle;
+          b.setAttribute("aria-label", "See all " + sl.items.length + " of " + title);
+          if (sl.piece && sl.piece.url && !f.wrap.querySelector(".buy")) { var a = document.createElement("a"); a.className = "buy"; a.href = sl.piece.url; a.textContent = sl.piece.name; f.wrap.appendChild(a); }
+          var tagEl = document.createElement("span"); tagEl.className = "name";
+          if (sl.name) tagEl.appendChild(document.createTextNode(sl.name));
+          var num = document.createElement("b"); num.textContent = "1/" + sl.items.length; tagEl.appendChild(num);
+          f.wrap.appendChild(tagEl);
+          if (io && !still) {
+            new IntersectionObserver(function (l) {
+              seen = l[0].isIntersecting;
+              if (firstEl && firstEl.tagName === "VIDEO") { if (seen) { var pr = firstEl.play(); if (pr && pr.catch) pr.catch(function () {}); } else firstEl.pause(); }
+            }, { threshold: 0.35 }).observe(f.wrap);
+            setTimeout(function () {
+              setInterval(function () {
+                if (!seen || document.hidden || document.querySelector("dialog[open]")) return;
+                var next = (shown + 1) % sl.items.length;
+                fl.show(sl.items[next], function () { shown = next; num.textContent = (next + 1) + "/" + sl.items.length; firstEl = null; });
+              }, 4200);
+            }, 700 * (turn % 5));
+          }
+        }
+        grid.appendChild(f.wrap);
+      })(slots[start + i], D[n][i], M[n][i]);
+      start += n;
+      wall.appendChild(grid); watch(grid);
+    }
+  }
+  // The collections scroller. Names follow the shop's archive; pieces are the shop products that
+  // belong to each collection; text is the write-up shown under Learn more (none written yet).
+  var SHOP = "https://www.toocutecollections.com/shop/p/";
+  var COLLS = {
+    "collection-one": { name: "Collection One" },
+    "let-it-go": { name: "Let It Go" },
+    "pure-bliss-hats": { name: "Pure Bliss" },
+    "toocute-beanies": { name: "TooCute Beanies" },
+    "we-can-talk": { name: "We Can Talk About It", pieces: [["Denim We Can Talk T Shirt", "denim-we-can-talk-tee"], ["White We Can Talk T Shirt", "white-we-can-talk-tee"]] },
+    "unown-tees": { name: "Unown Tee's", pieces: [["Ivory Unown T Shirt", "ivoryunowntshirt"]] },
+    "self-care": { name: "Self Care Hoodies", pieces: [["Baby Blue Self Care Hoodie", "babyblueselfcarehoodie"], ["Navy Self Care Hoodie", "navyselfcarehoodie"]] },
+    "toocute-tanks": { name: "TooCute Tank Tops", pieces: [["Black Muscle Tank Top", "black-muscle-tank-top"], ["Cream Muscle Tank Top", "cream-muscle-tank-top"]] },
+    "they-bury-us": { name: "They Bury Us", pieces: [["They Bury Us Tee", "theyburyustee"], ["Royal Blue Save The Soil Trucker Cap", "royalbluetruckerhat"], ["Cream-Brown Save The Soil Trucker Cap", "creambrowntruckerhat"]] },
+    "love-collection": { name: "Love Collection", pieces: [["Love is Infinite Mohair Mock Neck", "mohair-mock-neck"], ["Feeling is Healing Crewneck", "feeling-is-healing-crewneck"], ["Feel The Love Tee", "feelthelovetee"], ["Wide Leg Cargo Pants", "cargo-pants"]] }
+  };
+  // Fill a grid cols wide and rows high (rows even) with exactly count tiles, by joining cells
+  // into large, wide and tall tiles. Returns [column, row, width, height] for each tile.
+  function tiling(cols, rows, count, seed) {
+    var bands = rows / 2, save = cols * rows - count, cap = Math.floor(cols / 2) * 3 + cols % 2, out = [];
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (var b = 0; b < bands; b++) {
+      var s = Math.min(cap, Math.ceil(save / (bands - b))), blocks = [], left = cols, a = Math.min(Math.floor(s / 3), Math.floor(cols / 2));
+      save -= s;
+      for (var k = 0; k < a; k++) blocks.push("L");
+      left -= 2 * a; s -= 3 * a;
+      while (s > 0 && left > 0) { if (s >= 2 && left >= 2) { blocks.push("W"); left -= 2; s -= 2; } else { blocks.push("T"); left -= 1; s -= 1; } }
+      while (left-- > 0) blocks.push("S");
+      for (var i = blocks.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = blocks[i]; blocks[i] = blocks[j]; blocks[j] = t; }
+      var c = 1, r = b * 2 + 1;
+      blocks.forEach(function (bl) {
+        if (bl === "L") { out.push([c, r, 2, 2]); c += 2; }
+        else if (bl === "W") { out.push([c, r, 2, 1], [c, r + 1, 2, 1]); c += 2; }
+        else if (bl === "T") { out.push([c, r, 1, 2]); c += 1; }
+        else { out.push([c, r, 1, 1], [c, r + 1, 1, 1]); c += 1; }
+      });
+    }
+    return out;
+  }
+  var about = document.getElementById("about");
+  about.querySelector("[data-close]").addEventListener("click", function () { about.close(); });
+  about.addEventListener("click", function (ev) { if (ev.target === about) about.close(); });
+  function learn(c) {
+    document.getElementById("atitle").textContent = c.name;
+    document.getElementById("ameta").textContent = c.year + " · " + c.items.length + " photos";
+    document.getElementById("atext").textContent = c.text || "";
+    var pieces = document.getElementById("apieces"), grid = document.getElementById("agrid");
+    pieces.replaceChildren(); grid.replaceChildren();
+    (c.pieces || []).forEach(function (p) { var a = document.createElement("a"); a.href = SHOP + p[1]; a.textContent = p[0]; pieces.appendChild(a); });
+    c.items.forEach(function (it, i) {
+      var b = document.createElement("button"), img = document.createElement("img");
+      b.type = "button"; b.setAttribute("aria-label", "Enlarge " + it.label);
+      img.loading = "lazy"; img.alt = ""; img.src = "../" + it.thumb; b.appendChild(img);
+      b.addEventListener("click", function () { set = c.items; view.showModal(); showAt(i); });
+      grid.appendChild(b);
+    });
+    about.showModal(); about.scrollTop = 0;
+  }
+  function scroller(all) {
+    var track = document.getElementById("track"), chips = document.getElementById("chips"), prev = document.getElementById("cprev"), next = document.getElementById("cnext");
+    var list = Object.keys(COLLS).map(function (slug) {
+      var c = COLLS[slug];
+      c.items = all.filter(function (it) { return it.collectionSlug === slug && it.type === "image"; }).map(function (it) {
+        var o = {}; for (var k in it) o[k] = it[k]; o.collectionTitle = c.name; return o;
+      });
+      c.first = c.items.reduce(function (m, it) { return it.date < m ? it.date : m; }, "9999");
+      c.year = c.first.slice(0, 4);
+      return c;
+    }).filter(function (c) { return c.items.length >= 4; }).sort(function (a, b) { return a.first < b.first ? -1 : 1; });
+    var slides = [], tabs = [], now = 0;
+    list.forEach(function (c, k) {
+      label(c.items);
+      var n = c.items.length, slide = document.createElement("div"), grid = document.createElement("div"), cap = document.createElement("div");
+      // Wide screens: ten columns by four rows, or a coarser five by two for a small collection.
+      var few = n < 10, D = few ? tiling(5, 2, Math.min(n, 10), k + 7).map(function (t) { return [t[0] * 2 - 1, t[1] * 2 - 1, t[2] * 2, t[3] * 2]; }) : tiling(10, 4, Math.min(n, 40), k + 7);
+      var M = tiling(4, 4, Math.min(n, 16), k + 3), shown = Math.min(D.length, M.length);
+      slide.className = "slide"; grid.className = "bento"; cap.className = "cap";
+      for (var i = 0; i < D.length; i++) (function (i) {
+        var it = c.items[i], d = D[i], m = M[i] || [1, 1, 1, 1], img = document.createElement("img");
+        var f = frame(it, d, m, function () { set = c.items; view.showModal(); showAt(i); });
+        if (i >= M.length) f.wrap.classList.add("wide-only");
+        img.alt = ""; if (k > 0) img.loading = "lazy";
+        img.src = "../" + (d[2] * d[3] >= (few ? 16 : 4) ? it.full : it.thumb);
+        f.btn.appendChild(img); f.btn.setAttribute("aria-label", "Enlarge " + it.label);
+        grid.appendChild(f.wrap);
+      })(i);
+      var h = document.createElement("h2"), meta = document.createElement("span"), more = document.createElement("button");
+      h.textContent = c.name; meta.textContent = c.year + " · " + n + " photos";
+      more.type = "button"; more.className = "more-link"; more.textContent = "Learn more"; more.setAttribute("aria-label", "Learn more about " + c.name);
+      more.addEventListener("click", function () { learn(c); });
+      cap.appendChild(h); cap.appendChild(meta); cap.appendChild(more);
+      slide.appendChild(grid); slide.appendChild(cap); track.appendChild(slide); slides.push(slide);
+      var tab = document.createElement("button"), y = document.createElement("small");
+      tab.type = "button"; tab.className = "chip"; y.textContent = c.year; tab.appendChild(y); tab.appendChild(document.createTextNode(c.name));
+      tab.addEventListener("click", function () { go(k); });
+      chips.appendChild(tab); tabs.push(tab);
+    });
+    function go(k) { k = Math.max(0, Math.min(slides.length - 1, k)); track.scrollTo({ left: slides[k].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" }); }
+    function mark() {
+      now = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      tabs.forEach(function (t, k) { if (k === now) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+      prev.disabled = now === 0; next.disabled = now === slides.length - 1;
+      var t = tabs[now]; if (t) chips.scrollTo({ left: t.offsetLeft - chips.offsetLeft - chips.clientWidth / 2 + t.offsetWidth / 2, behavior: "auto" });
+    }
+    var tick = 0;
+    track.addEventListener("scroll", function () { if (tick) return; tick = requestAnimationFrame(function () { tick = 0; mark(); }); }, { passive: true });
+    track.addEventListener("keydown", function (ev) { if (ev.key === "ArrowLeft") { ev.preventDefault(); go(now - 1); } if (ev.key === "ArrowRight") { ev.preventDefault(); go(now + 1); } });
+    prev.addEventListener("click", function () { go(now - 1); });
+    next.addEventListener("click", function () { go(now + 1); });
+    var browse = document.getElementById("browse");
+    browse.querySelector("[data-close]").addEventListener("click", function () { browse.close(); });
+    document.querySelectorAll("[data-browse]").forEach(function (b) {
+      b.addEventListener("click", function () { browse.showModal(); browse.scrollTop = 0; mark(); });
+    });
+  }
+
+  // The header wall: ten tiles on ten columns (five on phones). Each tile flips to a header photo
+  // that is not showing anywhere else on the wall.
+  var HD = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[6,1,1,1],[7,1,1,2],[8,1,2,2],[10,1,1,1],[4,2,1,1],[5,2,2,1],[10,2,1,1]];
+  var HM = [[1,1,2,2],[3,1,1,2],[4,1,2,1],[4,2,1,1],[5,3,1,2],[3,3,2,2],[5,2,1,1],[1,4,1,1],[1,3,2,1],[2,4,1,1]];
+  function strip(all) {
+    var host = document.getElementById("strip"), grid = host.querySelector(".bento");
+    var items = PICK.header.map(function (i) { return all[i]; }).filter(Boolean), n = Math.min(HD.length, items.length);
+    label(items);
+    var showing = [], tiles = [];
+    for (var i = 0; i < n; i++) (function (i) {
+      var d = HD[i], m = HM[i], b = document.createElement("button");
+      b.type = "button"; b.className = "tile" + (i % 3 === 1 ? " up" : "");
+      b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+      var fl = flipper(b, b, d[2] * d[3] > 1); fl.first(items[i]); showing[i] = i;
+      b.setAttribute("aria-label", "Enlarge " + items[i].label);
+      b.addEventListener("click", function () { set = items; view.showModal(); showAt(showing[i]); });
+      grid.appendChild(b); tiles.push({ el: b, fl: fl });
+    })(i);
+    if (still || items.length <= n) return;
+    var last = -1, seen = true;
+    if (io) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; }).observe(host);
+    setInterval(function () {
+      if (!seen || document.hidden || document.querySelector("dialog[open]")) return;
+      var t; do { t = Math.floor(Math.random() * n); } while (t === last);
+      var free = items.map(function (_, k) { return k; }).filter(function (k) { return showing.indexOf(k) < 0; });
+      var next = free[Math.floor(Math.random() * free.length)];
+      last = t;
+      tiles[t].fl.show(items[next], function () { showing[t] = next; tiles[t].el.setAttribute("aria-label", "Enlarge " + items[next].label); });
+    }, 2400);
+  }
+
+  // The floating bubble: socials and contact.
+  (function () {
+    var btn = document.getElementById("bubble-btn"), menu = document.getElementById("bubble-menu"), box = document.getElementById("bubble");
+    function shut() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function () { var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) shut(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") shut(); });
+    menu.addEventListener("click", function (ev) { if (ev.target.closest("a, button")) shut(); });
+  })();
+
   fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
+    all.forEach(function (it, n) { it.n = n; });
+    strip(all);
+    scroller(all);
     document.querySelectorAll("[data-wall]").forEach(function (w) { build(w, all); });
   });
 })();
