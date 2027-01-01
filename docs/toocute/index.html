@@ -7,7 +7,7 @@
 <meta name="description" content="TooCute: streetwear designed to be too cute for negativity. High-quality, handcrafted clothing, custom commissions, and sustainably sourced materials.">
 <style>
   :root {
-    --paper: #faf6f1; --ink: #17130f; --muted: #6a625a; --pink: #e6297b; --pink-ink: #ffffff;
+    --paper: #faf6f1; --ink: #17130f; --muted: #6a625a; --pink: #f00f0f; --pink-ink: #ffffff;
     --night: #14110f; --on-night: #f7f1ea; --night-muted: #b5aca2;
     --leaf: #173d2a; --on-leaf: #f1f6ec; --leaf-muted: #b9cdb6; --sprout: #8fe07a;
     --pad: clamp(1.25rem, 5vw, 4.5rem); --head-h: 4rem;
@@ -26,8 +26,8 @@
     display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad);
     background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
-  .logo { font: italic 900 1.6rem/1 var(--display); letter-spacing: -0.045em; color: var(--ink); text-decoration: none; }
-  .logo b { color: var(--pink); font-weight: 900; }
+  .logo { display: block; flex: none; }
+  .logo img { width: auto; height: 2.5rem; object-fit: contain; }
   .btn {
     display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.35rem; border: 0; border-radius: 999px;
     background: var(--ink); color: var(--paper); font-weight: 600; font-size: 0.9375rem; cursor: pointer; text-decoration: none;
@@ -37,6 +37,12 @@
   .btn:active { transform: scale(0.97); }
   .btn.pink { background: var(--pink); color: var(--pink-ink); }
   .btn.pink:hover { background: var(--on-night); color: var(--night); }
+  .acts { display: flex; align-items: center; gap: clamp(0.9rem, 3vw, 1.6rem); }
+  .txt { color: inherit; font-weight: 600; font-size: 0.9375rem; text-decoration: none; padding: 0.6rem 0; }
+  .txt:hover { color: var(--pink); }
+  .btn.line { background: none; color: var(--on-night); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-night) 45%, transparent); }
+  .btn.line:hover { background: var(--on-night); color: var(--night); }
+  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
   :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
   section { padding: clamp(4.5rem, 11vw, 9rem) var(--pad); }
@@ -63,7 +69,6 @@
   .two .cols { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
   @media (min-width: 56rem) { .two .cols { grid-template-columns: 1.1fr 1fr; } }
   .two .lede { color: var(--night-muted); }
-  .two .lede + .btn { margin-top: 1.75rem; }
   .craft { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
   .craft > * { margin: 0; border-radius: clamp(0.6rem, 1.4vw, 1.1rem); overflow: hidden; background: #25201c; }
   .craft .clip { grid-column: span 2; aspect-ratio: 9 / 16; }
@@ -92,8 +97,11 @@
 
   footer { padding: 2.5rem var(--pad) 3rem; background: var(--leaf); color: var(--leaf-muted); font-size: 0.875rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--on-leaf) 22%, transparent); }
-  footer .logo { color: var(--on-leaf); font-size: 1.25rem; }
-  footer .logo b { color: var(--sprout); }
+  footer .logo img { height: 2.1rem; filter: brightness(0) invert(1); opacity: 0.92; }
+
+  .social { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .social a { color: var(--on-leaf); text-decoration: none; font-weight: 600; padding: 0.5rem 0; }
+  .social a:hover { color: var(--sprout); }
 
   /* Things ease in as they arrive */
   .rise { opacity: 0; translate: 0 1.5rem; transition: opacity 0.7s ease, translate 0.7s ease; }
@@ -140,8 +148,11 @@
 <body>
 
 <header class="top">
-  <a class="logo" href="#top" aria-label="TooCute">Too<b>Cute</b></a>
-  <button class="btn" type="button" data-contact>Contact</button>
+  <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute"></a>
+  <nav class="acts">
+    <a class="txt" href="https://www.toocutecollections.com">Shop</a>
+    <button class="btn" type="button" data-contact>Contact</button>
+  </nav>
 </header>
 
 <main id="top">
@@ -177,7 +188,10 @@
         <h2 class="rise">High-quality, handcrafted clothing.</h2>
         <div class="rise">
           <p class="lede">You feel best when you look your best. TooCute's unique, high-quality threads will make you feel comfortable and confident in your community. Choose from any of our designs, or commission your own custom piece.</p>
-          <button class="btn pink" type="button" data-contact="commission">Commission a piece</button>
+          <div class="row">
+            <button class="btn pink" type="button" data-contact="commission">Commission a piece</button>
+            <a class="btn line" href="https://www.toocutecollections.com">Shop the designs</a>
+          </div>
         </div>
       </div>
     </div>
@@ -201,8 +215,14 @@
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="TooCute, back to top">Too<b>Cute</b></a>
-    <span>© <span id="yr">2027</span> TooCute</span>
+    <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute, back to top"></a>
+    <nav class="social">
+      <a href="https://www.toocutecollections.com">Shop</a>
+      <a href="https://www.instagram.com/toocutecollections/">Instagram</a>
+      <a href="https://www.tiktok.com/@toocutecollections">TikTok</a>
+      <a href="https://www.youtube.com/@toocutecollections8989">YouTube</a>
+    </nav>
+    <span>© <span id="yr">2027</span> TooCute · Sacramento, CA</span>
   </div>
 </footer>
 
