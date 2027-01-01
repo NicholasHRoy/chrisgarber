@@ -93,19 +93,28 @@ piece shrinks everything slightly instead of overflowing.
 ## How it was checked
 
 Serve `docs/` (`python3 -m http.server` inside `docs/`) and open `/toocute/`. With Playwright at 1440×900 and as an
-iPhone 13, against the page as of commit `f531f89`: spin, spin with a wheel held, both wheels held, dragging each
+iPhone 13, against the page as of commit `f8f17b9`: spin, spin with a wheel held, both wheels held, dragging each
 wheel, clicking a neighbour, arrow keys, vertical scrolling over the stage, reduced motion, no horizontal overflow
 on the phone, no console errors. Swiping was exercised through pointer events, not on a real touch screen.
 
 ## Git state when this was written
 
-- The work is on the remote branch `origin/spin-a-fit`, with `main` (`f531f89`) already merged into it.
-- The same files were also written straight into this working tree, uncommitted, by a session that could not run git
-  here. They should match the tip of `origin/spin-a-fit` exactly. `git status` should show `docs/toocute/index.html`
-  and `README.md` modified, and `docs/toocute/spin/`, `scripts/build-spin-pieces.py` and `SPIN-A-FIT.md` untracked.
-- Simplest way to land it: commit these working-tree changes on `main`, then delete `origin/spin-a-fit` as redundant.
-  Merging the branch instead will stop on the untracked files until they are removed.
-- Pushing `main` publishes the site through Netlify. Nick has not yet said to publish, so ask him before pushing.
+A cloud session built this on the branch `origin/spin-a-fit`, then copied the files into this working tree on Nick's
+Mac without being able to run git here. While that copy was under way, commit `f8f17b9` on `main` picked up the
+first files to arrive. So, as of 1 Jan 2027, 18:50 ET:
+
+- **Already on `main` (and so already served by Netlify):** `docs/toocute/spin/spin.js`, `spin.css` and the nine
+  images. Nothing on the page loads them yet, so visitors see no change.
+- **In this working tree, not yet committed:** the three additions to `docs/toocute/index.html` (the stylesheet link,
+  the `<section class="mix" id="spin">` block, the script tag), the new lines in `README.md`,
+  `scripts/build-spin-pieces.py`, and this file. `git status` should show exactly those four paths.
+- **`origin/spin-a-fit`:** the same work with `main` merged in up to `f8f17b9`. Once the four paths above are
+  committed on `main` the branch is redundant and can be deleted.
+- The section goes live with the first push of `main` that includes the `index.html` change, because Netlify
+  publishes `main`.
+- The nine images on disk and on `main` carry a Content Credentials (`C2PA`) chunk of 5,768 bytes that the desktop
+  app added when it wrote them here. The pixels are identical to what `scripts/build-spin-pieces.py` produces;
+  rerunning the script writes them without that chunk, so git will show all nine as changed.
 
 ## Open questions for Nick or Chris
 
