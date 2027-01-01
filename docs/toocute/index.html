@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TooCute</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TooCute">
+<meta property="og:description" content="Streetwear designed to be too cute for negativity.">
+<meta property="og:url" content="https://www.nicholasroy.info/chrisgarber/toocute/">
+<meta property="og:image" content="https://www.nicholasroy.info/chrisgarber/toocute/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.nicholasroy.info/chrisgarber/toocute/share.png">
 <meta name="description" content="TooCute: streetwear designed to be too cute for negativity. High-quality, handcrafted clothing, custom commissions, and sustainably sourced materials.">
 <style>
   :root {
@@ -266,6 +277,7 @@
   .note { font-size: 0.875rem; color: var(--muted); flex: 1 1 12rem; }
   .note.warn { color: #a3271c; font-weight: 600; }
 </style>
+<link rel="stylesheet" href="spin/spin.css">
 </head>
 <body>
 
@@ -286,6 +298,34 @@
       <h1>Streetwear designed to be <img class="mark" src="logo.png" width="516" height="198" alt="TooCute"> for negativity.</h1>
       <p class="lede">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
       <div class="walls" data-wall="one"></div>
+    </div>
+  </section>
+
+  <section class="mix" id="spin" aria-labelledby="spin-h">
+    <div class="wrap">
+      <h2 id="spin-h">Spin a <em>fit.</em></h2>
+      <p class="lede">Tops ride the upper wheel, bottoms the lower. Spin both, or hold one and spin the other.</p>
+      <div class="spin" id="spinbox">
+        <div class="spin-stage" tabindex="0" role="group" aria-label="Two wheels of TooCute pieces, tops above and bottoms below. Left and right arrows turn the tops; hold Shift to turn the bottoms.">
+          <svg class="spin-gears" aria-hidden="true"><g></g><g></g></svg>
+          <div class="spin-rail"></div>
+          <i class="spin-pt l"></i><i class="spin-pt r"></i>
+          <p class="spin-hint">Drag a wheel, or press Spin</p>
+        </div>
+        <div class="spin-plate">
+          <button class="btn pink spin-go" type="button">Spin</button>
+          <div class="spin-fit">
+            <div class="spin-line"><span class="spin-name" data-name="top"></span><button class="spin-hold" type="button" data-hold="top" aria-pressed="false" aria-label="Hold the top">Hold</button></div>
+            <div class="spin-line"><span class="spin-name" data-name="bot"></span><button class="spin-hold" type="button" data-hold="bot" aria-pressed="false" aria-label="Hold the bottom">Hold</button></div>
+          </div>
+          <div class="spin-side">
+            <p class="spin-read"></p>
+            <p class="spin-count"></p>
+            <button class="spin-snd" type="button" aria-pressed="true">Sound on</button>
+          </div>
+          <p class="spin-said" role="status"></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -810,5 +850,6 @@
   });
 })();
 </script>
+<script src="spin/spin.js" defer></script>
 </body>
 </html>
