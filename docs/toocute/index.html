@@ -54,14 +54,39 @@
   h1 em, h2 em { font-style: normal; color: var(--pink); }
 
   /* 1. Models */
-  .one { padding-top: calc(var(--head-h) + clamp(2.5rem, 8vw, 6rem)); }
+  .one { padding-top: var(--head-h); }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 0 calc(var(--pad) * -1) clamp(2.5rem, 7vw, 5.5rem); }
+  .strip img { aspect-ratio: 4 / 5; object-position: 50% 25%; background: #e9e2d9; }
+  @media (max-width: 46rem) { .strip { grid-template-columns: repeat(3, 1fr); } .strip img:nth-child(n+4) { display: none; } }
   .one .lede { margin-top: 1.5rem; color: var(--muted); }
-  .models { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
-  .models figure { margin: 0; aspect-ratio: 4 / 5; border-radius: clamp(0.6rem, 1.4vw, 1.1rem); overflow: hidden; background: #e9e2d9; }
-  .models figure:nth-child(even) { transform: translateY(clamp(1rem, 3.2vw, 3rem)); }
+  .walls { margin-top: clamp(2.5rem, 6vw, 5rem); }
+
+  /* Tile walls: one per collection, mixed tile sizes on a square grid */
+  .walls { display: grid; gap: clamp(2rem, 4.5vw, 3.75rem); container-type: inline-size; }
+  .group { display: grid; gap: 0.7rem; }
+  .group h3 { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
+  .two .group h3 { color: var(--night-muted); }
+  .three .group h3 { color: var(--leaf-muted); }
+  .bento {
+    --cols: 6; --gap: clamp(0.4rem, 1.1cqw, 0.9rem);
+    display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
+    grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  }
+  .tile {
+    position: relative; grid-column: var(--dc) / span var(--dw); grid-row: var(--dr) / span var(--dh);
+    padding: 0; border: 0; border-radius: clamp(0.5rem, 1.2cqw, 1rem); overflow: hidden; background: #e9e2d9; cursor: zoom-in;
+  }
+  .two .tile { background: #25201c; }
+  .three .tile { background: #0f2a1c; }
+  .tile img, .tile video { object-position: 50% 28%; transition: scale 0.5s ease; }
+  .tile:hover img, .tile:hover video { scale: 1.04; }
+  .tile .more {
+    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 17, 15, 0.55);
+    color: #fff; font-weight: 700; font-size: clamp(1rem, 2.4cqw, 1.6rem); letter-spacing: -0.01em;
+  }
   @media (max-width: 46rem) {
-    .models { grid-template-columns: repeat(2, 1fr); }
-    .models figure:nth-child(n+7) { display: none; }
+    .bento { --cols: 4; }
+    .tile { grid-column: var(--mc) / span var(--mw); grid-row: var(--mr) / span var(--mh); }
   }
 
   /* 2. Handcraft */
@@ -69,31 +94,12 @@
   .two .cols { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
   @media (min-width: 56rem) { .two .cols { grid-template-columns: 1.1fr 1fr; } }
   .two .lede { color: var(--night-muted); }
-  .craft { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
-  .craft > * { margin: 0; border-radius: clamp(0.6rem, 1.4vw, 1.1rem); overflow: hidden; background: #25201c; }
-  .craft .clip { grid-column: span 2; aspect-ratio: 9 / 16; }
-  .craft .piece { grid-column: span 2; aspect-ratio: 4 / 3; }
-  @media (max-width: 46rem) {
-    .craft { grid-template-columns: repeat(2, 1fr); }
-    .craft .clip, .craft .piece { grid-column: span 1; }
-    .craft .clip:nth-child(3) { display: none; }
-    .craft .piece:nth-child(6) { display: none; }
-  }
+  .two .walls { margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
 
   /* 3. Green line */
   .three { background: var(--leaf); color: var(--on-leaf); }
   .three h2 em { color: var(--sprout); }
   .three .lede { margin-top: 1.5rem; color: var(--leaf-muted); }
-  .green { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
-  .green figure { margin: 0; border-radius: clamp(0.6rem, 1.4vw, 1.1rem); overflow: hidden; background: #0f2a1c; aspect-ratio: 3 / 2; }
-  .green figure:nth-child(1) { grid-column: span 7; }
-  .green figure:nth-child(2) { grid-column: span 5; aspect-ratio: auto; }
-  .green figure:nth-child(n+3) { grid-column: span 4; }
-  @media (max-width: 46rem) {
-    .green figure:nth-child(1), .green figure:nth-child(2) { grid-column: span 12; aspect-ratio: 3 / 2; }
-    .green figure:nth-child(n+3) { grid-column: span 6; }
-    .green figure:nth-child(5) { display: none; }
-  }
 
   footer { padding: 2.5rem var(--pad) 3rem; background: var(--leaf); color: var(--leaf-muted); font-size: 0.875rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--on-leaf) 22%, transparent); }
@@ -102,6 +108,15 @@
   .social { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
   .social a { color: var(--on-leaf); text-decoration: none; font-weight: 600; padding: 0.5rem 0; }
   .social a:hover { color: var(--sprout); }
+  .social { align-items: center; }
+  .acts .ico { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; color: inherit; }
+  .acts .ico:hover { color: var(--pink); }
+  .acts .ico svg { width: 1.35rem; height: 1.35rem; }
+  .acts .ico + .ico { margin-left: calc(clamp(0.9rem, 3vw, 1.6rem) * -0.6); }
+  @media (max-width: 23rem) { .top .txt { display: none; } }
+  @media (max-width: 30rem) { .acts { gap: 0.55rem; } .acts .ico + .ico { margin-left: -0.3rem; } .top .btn { padding: 0 1.05rem; } .logo img { height: 2.2rem; } }
+  .social .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; margin: 0 -0.6rem; }
+  .social .ico svg { width: 1.45rem; height: 1.45rem; }
 
   /* Things ease in as they arrive */
   .rise { opacity: 0; translate: 0 1.5rem; transition: opacity 0.7s ease, translate 0.7s ease; }
@@ -110,6 +125,18 @@
     html { scroll-behavior: auto; }
     .rise { opacity: 1; translate: none; transition: none; }
   }
+
+  /* Full-size viewer */
+  #view { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; background: rgba(12, 10, 9, 0.94); color: #fff; box-shadow: none; }
+  #view[open] { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; align-items: center; }
+  #view .cap { grid-column: 1 / 3; padding: 1rem 1.25rem; font-size: 0.875rem; color: #cfc7bd; }
+  #view .stage { grid-column: 1 / -1; grid-row: 2; min-height: 0; height: 100%; padding: 0 0.75rem 1rem; display: grid; place-items: center; }
+  #view .stage img, #view .stage video { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0.5rem; }
+  #view button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  #view button:hover { background: #fff; color: #14110f; }
+  #view .shut { grid-column: 3; grid-row: 1; margin: 0.6rem 0.9rem; }
+  #view .prev, #view .next { grid-row: 2; z-index: 1; margin: 0 0.75rem; }
+  #view .prev { grid-column: 1; } #view .next { grid-column: 3; }
 
   /* Contact form */
   dialog {
@@ -151,6 +178,8 @@
   <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute"></a>
   <nav class="acts">
     <a class="txt" href="https://www.toocutecollections.com">Shop</a>
+    <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+    <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
     <button class="btn" type="button" data-contact>Contact</button>
   </nav>
 </header>
@@ -158,32 +187,24 @@
 <main id="top">
 
   <section class="one">
+    <div class="strip">
+      <img src="../assets/img/love-collection/thumb/tclc-final-3.jpg" width="560" height="700" alt="Model in a black TooCute graphic tee in front of crates of pink flowers">
+      <img src="../assets/img/let-it-go/thumb/final-chris-insta.jpg" width="560" height="700" alt="Smiling model in a white Let It Go tee among pink flowers">
+      <img src="../assets/img/love-collection/thumb/tclc-final-16.jpg" width="560" height="700" alt="Model reclining in a pink and red mohair sweater">
+      <img src="../assets/img/self-care/thumb/selfcarehoodies-2-rounded.jpg" width="700" height="700" alt="Model reading on the grass in a sky-blue Self Care hoodie">
+      <img src="../assets/img/love-collection/thumb/tclc-final-22.jpg" width="560" height="700" alt="Two models in matching mohair sweaters">
+      <img src="../assets/img/pure-bliss-hats/thumb/pb1.jpg" width="560" height="700" alt="Model in a black Pure Bliss cap and a floral shirt">
+    </div>
     <div class="wrap">
       <h1 class="rise">Streetwear designed to be <em>too cute</em> for negativity.</h1>
       <p class="lede rise">Every piece is made to lift your mood and the mood of everyone who sees you in it.</p>
-      <div class="models">
-        <figure class="rise"><img src="../assets/img/love-collection/thumb/tclc-final-3.jpg" srcset="../assets/img/love-collection/thumb/tclc-final-3.jpg 560w, ../assets/img/love-collection/full/tclc-final-3.jpg 1520w" sizes="(max-width: 46rem) 46vw, 22vw" width="560" height="700" alt="Model in a black TooCute graphic tee and wide black trousers, hand in her hair, in front of crates of pink flowers"></figure>
-        <figure class="rise"><img src="../assets/img/let-it-go/thumb/final-chris-insta.jpg" srcset="../assets/img/let-it-go/thumb/final-chris-insta.jpg 560w, ../assets/img/let-it-go/full/final-chris-insta.jpg 1520w" sizes="(max-width: 46rem) 46vw, 22vw" width="560" height="700" alt="Smiling model in a white Let It Go tee and black cap among pink oleander flowers"></figure>
-        <figure class="rise"><img src="../assets/img/love-collection/thumb/tclc-final-16.jpg" srcset="../assets/img/love-collection/thumb/tclc-final-16.jpg 560w, ../assets/img/love-collection/full/tclc-final-16.jpg 1520w" sizes="(max-width: 46rem) 46vw, 22vw" width="560" height="700" alt="Model reclining in a pink and red mohair sweater"></figure>
-        <figure class="rise"><img src="../assets/img/self-care/thumb/selfcarehoodies-2-rounded.jpg" srcset="../assets/img/self-care/thumb/selfcarehoodies-2-rounded.jpg 700w, ../assets/img/self-care/full/selfcarehoodies-2-rounded.jpg 1900w" sizes="(max-width: 46rem) 58vw, 28vw" width="700" height="700" alt="Model reading on the grass in a sky-blue Self Care hoodie"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/love-collection/thumb/tclc-final-22.jpg" srcset="../assets/img/love-collection/thumb/tclc-final-22.jpg 560w, ../assets/img/love-collection/full/tclc-final-22.jpg 1520w" sizes="(max-width: 46rem) 46vw, 22vw" width="560" height="700" alt="Two models in matching pink and red mohair sweaters"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/pure-bliss-hats/thumb/pb1.jpg" srcset="../assets/img/pure-bliss-hats/thumb/pb1.jpg 560w, ../assets/img/pure-bliss-hats/full/pb1.jpg 1520w" sizes="(max-width: 46rem) 46vw, 22vw" width="560" height="700" alt="Model in a black Pure Bliss cap and a bright floral shirt"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/love-collection/thumb/tclc-final-10.jpg" srcset="../assets/img/love-collection/thumb/tclc-final-10.jpg 560w, ../assets/img/love-collection/full/tclc-final-10.jpg 1520w" sizes="22vw" width="560" height="700" alt="Model in a cream Feeling is Healing sweatshirt, arms raised"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/love-collection/thumb/tclc-final-24.jpg" srcset="../assets/img/love-collection/thumb/tclc-final-24.jpg 560w, ../assets/img/love-collection/full/tclc-final-24.jpg 1520w" sizes="22vw" width="560" height="700" alt="Two models standing back to back, one in a mohair sweater and jeans, one in a graphic tee"></figure>
-      </div>
+      <div class="walls" data-wall="love-collection self-care we-can-talk let-it-go pure-bliss-hats unown-tees collection-one"></div>
     </div>
   </section>
 
   <section class="two">
     <div class="wrap">
-      <div class="craft">
-        <figure class="clip rise"><video muted loop playsinline preload="none" poster="../assets/img/cut-n-sew/poster/img-0394.jpg" src="../assets/video/cut-n-sew/img-0394.mp4" aria-label="Fabric being stitched on a sewing machine"></video></figure>
-        <figure class="clip rise"><video muted loop playsinline preload="none" poster="../assets/img/cut-n-sew/poster/img-0439.jpg" src="../assets/video/cut-n-sew/img-0439.mp4" aria-label="A snap being set into fabric with a hand press"></video></figure>
-        <figure class="clip rise"><video muted loop playsinline preload="none" poster="../assets/img/cut-n-sew/poster/img-5095.jpg" src="../assets/video/cut-n-sew/img-5095.mp4" aria-label="The designer working at an industrial sewing machine"></video></figure>
-        <figure class="piece rise"><img loading="lazy" src="../assets/img/cut-n-sew/thumb/img-0899.jpg" srcset="../assets/img/cut-n-sew/thumb/img-0899.jpg 700w, ../assets/img/cut-n-sew/full/img-0899.jpg 1900w" sizes="(max-width: 46rem) 46vw, 30vw" width="700" height="525" alt="Custom camouflage trousers with denim panels, laid flat"></figure>
-        <figure class="piece rise"><img loading="lazy" src="../assets/img/cut-n-sew/thumb/img-3404.jpg" srcset="../assets/img/cut-n-sew/thumb/img-3404.jpg 700w, ../assets/img/cut-n-sew/full/img-3404.jpg 1900w" sizes="(max-width: 46rem) 46vw, 30vw" width="700" height="525" alt="Custom long-sleeve top with denim sleeves, laid flat"></figure>
-        <figure class="piece rise"><img loading="lazy" src="../assets/img/cut-n-sew/thumb/img-0267.jpg" srcset="../assets/img/cut-n-sew/thumb/img-0267.jpg 700w, ../assets/img/cut-n-sew/full/img-0267.jpg 1900w" sizes="30vw" width="700" height="525" alt="Custom black trousers with a curved lace panel, laid flat"></figure>
-      </div>
+      <div class="walls" data-wall="cut-n-sew"></div>
       <div class="cols">
         <h2 class="rise">High-quality, handcrafted clothing.</h2>
         <div class="rise">
@@ -201,13 +222,7 @@
     <div class="wrap">
       <h2 class="rise">Your good vibes <em>protect the planet.</em></h2>
       <p class="lede rise">Take pride, like we do, in wearing sustainably sourced materials. Whether it is new fabric or an upcycled custom piece, we push the envelope on sustainable fashion.</p>
-      <div class="green">
-        <figure class="rise"><img loading="lazy" src="../assets/img/they-bury-us/thumb/img-5377-2.jpg" srcset="../assets/img/they-bury-us/thumb/img-5377-2.jpg 700w, ../assets/img/they-bury-us/full/img-5377-2.jpg 1900w" sizes="(max-width: 46rem) 92vw, 52vw" width="700" height="466" alt="Blue Save the Soil trucker hat on grass"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/they-bury-us/thumb/img-5354-2.jpg" srcset="../assets/img/they-bury-us/thumb/img-5354-2.jpg 700w, ../assets/img/they-bury-us/full/img-5354-2.jpg 1900w" sizes="(max-width: 46rem) 92vw, 38vw" width="700" height="466" alt="Navy tee printed with a tree and the words They Bury Us, We Grow, on grass"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/they-bury-us/thumb/img-5391-2.jpg" srcset="../assets/img/they-bury-us/thumb/img-5391-2.jpg 700w, ../assets/img/they-bury-us/full/img-5391-2.jpg 1900w" sizes="(max-width: 46rem) 46vw, 30vw" width="700" height="466" alt="Brown and white Save the Soil trucker hat on grass"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/they-bury-us/thumb/img-5341-2.jpg" srcset="../assets/img/they-bury-us/thumb/img-5341-2.jpg 700w, ../assets/img/they-bury-us/full/img-5341-2.jpg 1900w" sizes="(max-width: 46rem) 46vw, 30vw" width="700" height="466" alt="Navy tee with a small green sprout on the chest, on grass"></figure>
-        <figure class="rise"><img loading="lazy" src="../assets/img/they-bury-us/thumb/img-5381-2.jpg" srcset="../assets/img/they-bury-us/thumb/img-5381-2.jpg 700w, ../assets/img/they-bury-us/full/img-5381-2.jpg 1900w" sizes="30vw" width="700" height="466" alt="Back of the blue trucker hat with an Earth patch on the strap"></figure>
-      </div>
+      <div class="walls" data-wall="they-bury-us"></div>
     </div>
   </section>
 
@@ -218,13 +233,20 @@
     <a class="logo" href="#top"><img src="logo.png" width="516" height="198" alt="TooCute, back to top"></a>
     <nav class="social">
       <a href="https://www.toocutecollections.com">Shop</a>
-      <a href="https://www.instagram.com/toocutecollections/">Instagram</a>
-      <a href="https://www.tiktok.com/@toocutecollections">TikTok</a>
-      <a href="https://www.youtube.com/@toocutecollections8989">YouTube</a>
+      <a class="ico" href="https://www.instagram.com/toocutecollections/" aria-label="TooCute on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+      <a class="ico" href="https://www.tiktok.com/@toocutecollections" aria-label="TooCute on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
     </nav>
     <span>© <span id="yr">2027</span> TooCute · Sacramento, CA</span>
   </div>
 </footer>
+
+<dialog id="view" aria-label="Photo viewer">
+  <span class="cap"></span>
+  <button class="shut" type="button" aria-label="Close">×</button>
+  <button class="prev" type="button" aria-label="Previous">‹</button>
+  <div class="stage"></div>
+  <button class="next" type="button" aria-label="Next">›</button>
+</dialog>
 
 <dialog id="contact" aria-labelledby="ctitle">
   <form id="cform" novalidate>
@@ -287,24 +309,105 @@
     note.textContent = "Your email app should now be open with the message. Press send there to finish.";
   });
 
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window) {
-    var rise = new IntersectionObserver(function (list) {
-      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rise.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".rise").forEach(function (el) { rise.observe(el); });
-    // Clips play only while on screen; with reduced motion they stay on their poster and get controls.
-    var play = new IntersectionObserver(function (list) {
-      list.forEach(function (en) {
-        if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else en.target.pause();
-      });
-    }, { threshold: 0.35 });
-    document.querySelectorAll("video").forEach(function (v) { if (still) v.controls = true; else play.observe(v); });
-  } else {
-    document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
-    document.querySelectorAll("video").forEach(function (v) { v.controls = true; });
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, io = "IntersectionObserver" in window;
+  var rise = io && new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rise.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  // Clips play only while on screen; with reduced motion they stay on their poster.
+  var play = io && !still && new IntersectionObserver(function (list) {
+    list.forEach(function (en) {
+      if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else en.target.pause();
+    });
+  }, { threshold: 0.35 });
+  function watch(el) { if (rise) rise.observe(el); else el.classList.add("in"); }
+  document.querySelectorAll(".rise").forEach(watch);
+
+  // Tile layouts as [column, row, width, height], for 4 to 9 tiles. Each fills its rectangle
+  // exactly: six columns on wide screens (D), four on phones (M).
+  var D = {
+    4: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[5,1,2,2]],
+    5: [[1,1,2,2],[3,1,1,1],[4,1,1,1],[5,1,2,2],[3,2,2,1]],
+    6: [[1,1,2,2],[3,1,1,1],[4,1,1,1],[5,1,1,2],[6,1,1,2],[3,2,2,1]],
+    7: [[1,1,2,2],[3,1,2,1],[5,1,2,2],[3,2,2,1],[1,3,2,1],[3,3,2,1],[5,3,2,1]],
+    8: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[5,1,2,2],[1,3,2,1],[3,3,1,1],[4,3,1,1],[5,3,2,1]],
+    9: [[1,1,2,2],[3,1,1,1],[4,1,1,1],[5,1,2,2],[3,2,2,1],[1,3,2,1],[3,3,1,1],[4,3,1,1],[5,3,2,1]]
+  };
+  var M = {
+    4: [[1,1,2,2],[3,1,1,1],[4,1,1,1],[3,2,2,1]],
+    5: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,2,1]],
+    6: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,1,1],[4,3,1,1]],
+    7: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,1,1],[2,3,1,1],[3,3,2,2],[1,4,2,1]],
+    8: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,1,1],[4,3,1,1],[1,4,2,1],[3,4,2,1]],
+    9: [[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,2,1],[3,3,2,1],[1,4,1,1],[2,4,1,1],[3,4,2,2],[1,5,2,1]]
+  };
+  // Which pieces lead each wall; the rest follow in their own order.
+  var LEAD = { "cut-n-sew": ["img-0394", "img-0899", "img-3404", "img-0439", "img-0267", "img-9429", "img-0960", "img-0764", "img-5095"],
+               "they-bury-us": ["img-5377-2", "img-5354-2", "img-5391-2"] };
+
+  var view = document.getElementById("view"), stage = view.querySelector(".stage"), cap = view.querySelector(".cap"), set = [], at = 0;
+  function showAt(i) {
+    at = (i + set.length) % set.length;
+    var it = set[at], el;
+    if (it.type === "video") { el = document.createElement("video"); el.src = "../" + it.clip; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; }
+    else { el = document.createElement("img"); el.src = "../" + it.full; el.alt = it.label; }
+    stage.replaceChildren(el);
+    cap.textContent = it.collectionTitle + " · " + (at + 1) + " of " + set.length;
   }
+  view.querySelector(".prev").addEventListener("click", function () { showAt(at - 1); });
+  view.querySelector(".next").addEventListener("click", function () { showAt(at + 1); });
+  view.querySelector(".shut").addEventListener("click", function () { view.close(); });
+  view.addEventListener("close", function () { stage.replaceChildren(); });
+  view.addEventListener("click", function (ev) { if (ev.target === view || ev.target === stage) view.close(); });
+  view.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft") showAt(at - 1);
+    if (ev.key === "ArrowRight") showAt(at + 1);
+  });
+
+  function stem(it) { return (it.clip || it.full).split("/").pop().replace(/\.[a-z0-9]+$/, ""); }
+  function build(wall, all) {
+    wall.dataset.wall.split(" ").forEach(function (slug) {
+      var items = all.filter(function (it) { return it.collectionSlug === slug && it.type !== "pdf"; });
+      if (items.length < 4) return;
+      var lead = LEAD[slug] || [];
+      items.sort(function (a, b) {
+        var x = lead.indexOf(stem(a)), y = lead.indexOf(stem(b));
+        return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+      });
+      items.forEach(function (it, i) { it.label = it.collectionTitle + (it.type === "video" ? " clip " : " photo ") + (i + 1); });
+      var n = Math.min(9, items.length), group = document.createElement("div"), grid = document.createElement("div");
+      group.className = "group rise";
+      var h = document.createElement("h3"); h.textContent = items[0].collectionTitle; group.appendChild(h);
+      grid.className = "bento";
+      for (var i = 0; i < n; i++) (function (i) {
+        var it = items[i], d = D[n][i], m = M[n][i], b = document.createElement("button"), media;
+        b.type = "button"; b.className = "tile";
+        b.style.cssText = "--dc:" + d[0] + ";--dr:" + d[1] + ";--dw:" + d[2] + ";--dh:" + d[3] + ";--mc:" + m[0] + ";--mr:" + m[1] + ";--mw:" + m[2] + ";--mh:" + m[3];
+        if (it.type === "video") {
+          media = document.createElement("video");
+          media.muted = true; media.loop = true; media.playsInline = true; media.preload = "none";
+          media.poster = "../" + it.poster; media.src = "../" + it.clip;
+          if (play) play.observe(media);
+        } else {
+          media = document.createElement("img");
+          media.loading = "lazy"; media.alt = "";
+          media.src = "../" + (d[2] * d[3] > 1 ? it.full : it.thumb);
+        }
+        b.appendChild(media);
+        var rest = items.length - n;
+        if (i === n - 1 && rest > 0) {
+          var more = document.createElement("span"); more.className = "more"; more.textContent = "+" + rest + " more"; b.appendChild(more);
+          b.setAttribute("aria-label", "See all " + items.length + " from " + it.collectionTitle);
+        } else b.setAttribute("aria-label", "Enlarge " + it.label);
+        b.addEventListener("click", function () { set = items; view.showModal(); showAt(i); });
+        grid.appendChild(b);
+      })(i);
+      group.appendChild(grid); wall.appendChild(group); watch(group);
+    });
+  }
+  fetch("../data/media.json").then(function (r) { return r.json(); }).then(function (all) {
+    document.querySelectorAll("[data-wall]").forEach(function (w) { build(w, all); });
+  });
 })();
 </script>
 </body>
