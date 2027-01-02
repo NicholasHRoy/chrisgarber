@@ -278,6 +278,7 @@
   .note.warn { color: #a3271c; font-weight: 600; }
 </style>
 <link rel="stylesheet" href="spin/spin.css">
+<link rel="stylesheet" href="spin/models.css">
 </head>
 <body>
 
@@ -304,6 +305,26 @@
   <section class="mix" id="spin" aria-labelledby="spin-h">
     <div class="wrap">
       <h2 id="spin-h">Spin a <em>fit.</em></h2>
+      <div class="fit-tabs" role="group" aria-label="How the pieces are shown">
+        <button type="button" data-panel="fit-models" aria-pressed="true">On models</button>
+        <button type="button" data-panel="fit-cutouts" aria-pressed="false">Cut-outs</button>
+      </div>
+      <div class="fit-panel" id="fit-models">
+        <p class="lede">A hat, a top and a bottom, each cut from the shoots and stacked into one fit. Spin all three, or hold the ones you like and spin the rest.</p>
+        <div class="fit" id="fitbox">
+          <div class="fit-stage"><div class="fit-col"></div></div>
+          <div class="fit-plate">
+            <button class="btn pink fit-go" type="button">Spin</button>
+            <div class="fit-rows">
+              <div class="fit-row" data-row="hat"><span class="fit-kind">Hat</span><span class="fit-name"></span><button class="fit-hold" type="button" aria-pressed="false" aria-label="Hold the hat">Hold</button></div>
+              <div class="fit-row" data-row="top"><span class="fit-kind">Top</span><span class="fit-name"></span><button class="fit-hold" type="button" aria-pressed="false" aria-label="Hold the top">Hold</button></div>
+              <div class="fit-row" data-row="bot"><span class="fit-kind">Bottom</span><span class="fit-name"></span><button class="fit-hold" type="button" aria-pressed="false" aria-label="Hold the bottom">Hold</button></div>
+            </div>
+            <p class="fit-count"></p>
+          </div>
+        </div>
+      </div>
+      <div class="fit-panel" id="fit-cutouts" hidden>
       <p class="lede">Tops ride the upper wheel, bottoms the lower. Spin both, or hold one and spin the other.</p>
       <div class="spin" id="spinbox">
         <div class="spin-stage" tabindex="0" role="group" aria-label="Two wheels of TooCute pieces, tops above and bottoms below. Left and right arrows turn the tops; hold Shift to turn the bottoms.">
@@ -325,6 +346,7 @@
           </div>
           <p class="spin-said" role="status"></p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -426,11 +448,16 @@
       <div class="chips">
         <label><input type="checkbox" name="topic" value="Custom commission"><span>Custom commission</span></label>
         <label><input type="checkbox" name="topic" value="Bulk or wholesale order"><span>Bulk or wholesale order</span></label>
+        <label><input type="checkbox" name="topic" value="Order status"><span>Order status</span></label>
+        <label><input type="checkbox" name="topic" value="Shipping status"><span>Shipping status</span></label>
+        <label><input type="checkbox" name="topic" value="Address update request"><span>Address update request</span></label>
         <label><input type="checkbox" name="topic" value="Collaboration"><span>Collaboration</span></label>
         <label><input type="checkbox" name="topic" value="Media/Press"><span>Media/Press</span></label>
-        <label><input type="checkbox" name="topic" value="Something else"><span>Something else</span></label>
+        <label><input type="checkbox" name="topic" value="Report an issue"><span>Report an issue</span></label>
+        <label><input type="checkbox" name="topic" value="Other"><span>Other</span></label>
       </div>
     </fieldset>
+    <div class="field"><label for="corder">Order number <span style="font-weight:400;color:var(--muted)">(if this is about an order)</span></label><input id="corder" name="order" type="text" autocomplete="off"></div>
     <div class="field"><label for="cmsg">Tell us about it</label><textarea id="cmsg" name="message" required placeholder="Sizes, quantities, colours, dates, ideas"></textarea></div>
     <div class="send">
       <button class="btn pink" type="submit">Send</button>
@@ -466,7 +493,7 @@
       return;
     }
     var d = new FormData(form), topics = d.getAll("topic");
-    var body = d.get("message") + "\n\n" + d.get("name") + "\n" + d.get("email") + (topics.length ? "\nAbout: " + topics.join(", ") : "");
+    var body = d.get("message") + "\n\n" + d.get("name") + "\n" + d.get("email") + (topics.length ? "\nAbout: " + topics.join(", ") : "") + (d.get("order") ? "\nOrder number: " + d.get("order") : "");
     var subject = "TooCute enquiry" + (topics.length ? ": " + topics.join(", ") : "");
     location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     note.textContent = "Your email app should now be open with the message. Press send there to finish.";
@@ -862,5 +889,6 @@
 })();
 </script>
 <script src="spin/spin.js" defer></script>
+<script src="spin/models.js" defer></script>
 </body>
 </html>
