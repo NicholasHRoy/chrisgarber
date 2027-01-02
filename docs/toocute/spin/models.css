@@ -1,40 +1,29 @@
-/* Spin a fit, on models: three bands cut from the shoot photos (hat, top, bottom) stacked into one figure.
-   Every class is fit- prefixed, like the spin- prefix on the cut-out wheels. */
-.fit-tabs { display: flex; gap: 1.5rem; margin-top: 1.5rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.fit-tabs button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; cursor: pointer; font: inherit; font-weight: 600; color: var(--muted); }
-.fit-tabs button:hover { color: var(--ink); }
-.fit-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--pink); }
-.fit-panel[hidden] { display: none; }
-
-.fit { --ground: #f0e9df; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-radius: clamp(0.75rem, 1.6vw, 1.25rem); background: var(--ground); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
-.fit-stage { position: relative; height: clamp(30rem, 80vh, 46rem); overflow: hidden; }
-.fit-col { position: absolute; left: 50%; top: 1.25rem; translate: -50% 0; display: grid; }
-.fit-band { position: relative; overflow: hidden; background: #e6ddd0; transition: height 0.25s ease; }
-.fit-band + .fit-band { box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.55); }
-.fit-band:first-child { border-radius: 0.6rem 0.6rem 0 0; }
-.fit-band:last-child { border-radius: 0 0 0.6rem 0.6rem; }
-.fit-band img { position: absolute; max-width: none; width: auto; height: auto; object-fit: fill; pointer-events: none; user-select: none; }
-.fit-band.land img { animation: fit-land 0.28s ease; }
-@keyframes fit-land { from { scale: 1.06; } to { scale: 1; } }
-.fit-step { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: rgba(250, 246, 241, 0.86); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+/* Spin a fit: a hat, a top and a bottom, each cut out of a shoot photo and stacked into one figure.
+   Every class is fit- prefixed so nothing on the page collides with it. */
+.fit { --ground: #f0e9df; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-radius: clamp(0.75rem, 1.6vw, 1.25rem); background: var(--ground); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); }
+.fit-stage { position: relative; height: clamp(31rem, 82vh, 48rem); overflow: hidden; }
+.fit-stage img { position: absolute; left: 0; top: 0; width: auto; height: auto; max-width: none; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-select: none; filter: drop-shadow(0 0.6rem 0.8rem rgba(23, 19, 15, 0.16)); }
+.fit-stage img.land { animation: fit-land 0.3s ease; }
+@keyframes fit-land { from { translate: 0 -0.5rem; } to { translate: 0 0; } }
+.fit-step { position: absolute; z-index: 5; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border: 0; border-radius: 50%; background: rgba(255, 253, 250, 0.9); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(23, 19, 15, 0.14); }
 .fit-step:hover { background: var(--ink); color: var(--paper); }
-.fit-step.prev { left: 0.35rem; } .fit-step.next { right: 0.35rem; }
-.fit-band.held::after { content: "Held"; position: absolute; left: 50%; bottom: 0.4rem; translate: -50% 0; padding: 0.1rem 0.5rem; background: var(--pink); color: var(--pink-ink); font-size: 0.75rem; font-weight: 700; }
+.fit-held { position: absolute; z-index: 5; translate: -50% -50%; padding: 0.1rem 0.5rem; background: var(--pink); color: var(--pink-ink); font-size: 0.75rem; font-weight: 700; }
+.fit-held[hidden] { display: none; }
 
 .fit-plate { display: grid; align-content: center; gap: 1.1rem; padding: clamp(1rem, 2.4vw, 1.75rem); background: color-mix(in srgb, #fffdfa 70%, transparent); }
 .fit-go { min-height: 4rem; font-size: 1.25rem; font-weight: 800; justify-content: center; }
-.fit-rows { display: grid; gap: 0.2rem; }
-.fit-row { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; min-height: 3.25rem; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+.fit-rows { display: grid; }
+.fit-row { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; min-height: 3.5rem; padding: 0.35rem 0; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
 .fit-row:first-child { border-top: 0; }
 .fit-kind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .fit-name { font-weight: 600; line-height: 1.25; }
 .fit-name a { color: inherit; text-underline-offset: 3px; }
 .fit-name small { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
-.fit-hold { min-height: 2.5rem; padding: 0 0.2rem; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+.fit-hold { min-height: 2.75rem; padding: 0 0.2rem; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
 .fit-hold[aria-pressed="true"] { color: var(--pink); }
 .fit-count { margin: 0; font-size: 0.875rem; color: var(--muted); }
 
 @media (max-width: 52rem) {
   .fit { grid-template-columns: 1fr; }
-  .fit-stage { height: clamp(27rem, 74vh, 36rem); }
+  .fit-stage { height: clamp(28rem, 76vh, 38rem); }
 }

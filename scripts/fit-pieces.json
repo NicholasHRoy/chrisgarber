@@ -1,0 +1,268 @@
+{
+ "hat": [
+  {
+   "f": "collection-one/img-2187",
+   "cx": 0.48,
+   "yt": 0.056,
+   "yn": 0.7,
+   "hw": 0.58,
+   "n": "TooCute Beanie, Brown",
+   "m": "Collection One"
+  },
+  {
+   "f": "pure-bliss-hats/pb1",
+   "cx": 0.49,
+   "yt": 0.13999999999999999,
+   "yn": 0.425,
+   "hw": 0.21,
+   "n": "Pure Bliss Cap, Black",
+   "m": "Pure Bliss"
+  },
+  {
+   "f": "collection-one/img-2227",
+   "cx": 0.5,
+   "yt": 0.099,
+   "yn": 0.645,
+   "hw": 0.5,
+   "n": "TooCute Beanie, Black",
+   "m": "Collection One"
+  }
+ ],
+ "top": [
+  {
+   "f": "love-collection/tclc-final-5",
+   "cx": 0.48,
+   "yn": 0.181,
+   "ye": 0.415,
+   "sw": 0.27,
+   "n": "Feel The Love Tee",
+   "m": "Love Collection",
+   "u": "feelthelovetee",
+   "ys": 0.19
+  },
+  {
+   "f": "love-collection/tclc-final-14",
+   "cx": 0.53,
+   "yn": 0.181,
+   "ye": 0.51,
+   "sw": 0.28,
+   "n": "Love is Infinite Mohair Mock Neck",
+   "m": "Love Collection",
+   "hx": 0.555,
+   "u": "mohair-mock-neck",
+   "ys": 0.19
+  },
+  {
+   "f": "collection-one/img-1641",
+   "cx": 0.5,
+   "yn": 0.305,
+   "ye": 0.9,
+   "sw": 0.56,
+   "n": "Find Your Dreams Hoodie, Red",
+   "m": "Collection One",
+   "ys": 0.32
+  },
+  {
+   "f": "love-collection/tclc-final-11",
+   "cx": 0.52,
+   "yn": 0.201,
+   "ye": 0.47,
+   "sw": 0.27,
+   "n": "Feeling is Healing Crewneck",
+   "m": "Love Collection",
+   "u": "feeling-is-healing-crewneck",
+   "ys": 0.21
+  },
+  {
+   "f": "self-care/selfcarehoodies-3-rounded",
+   "cx": 0.52,
+   "yn": 0.281,
+   "ye": 0.96,
+   "sw": 0.48,
+   "n": "Navy Self Care Hoodie",
+   "m": "Self Care Hoodies",
+   "hx": 0.56,
+   "u": "navyselfcarehoodie",
+   "ys": 0.3
+  },
+  {
+   "f": "love-collection/tclc-final-19",
+   "cx": 0.5,
+   "yn": 0.192,
+   "ye": 0.4,
+   "sw": 0.25,
+   "n": "Cream Muscle Tank Top",
+   "m": "Love Collection",
+   "hx": 0.508,
+   "u": "cream-muscle-tank-top",
+   "ys": 0.2
+  },
+  {
+   "f": "collection-one/img-1432",
+   "cx": 0.5,
+   "yn": 0.413,
+   "ye": 1,
+   "sw": 0.66,
+   "n": "Beauty Lies Within Tee, Black",
+   "m": "Collection One",
+   "ys": 0.43
+  },
+  {
+   "f": "let-it-go/chase-front-final-2",
+   "cx": 0.48,
+   "yn": 0.451,
+   "ye": 0.88,
+   "sw": 0.62,
+   "n": "Let It Go Tee, Pink",
+   "m": "Let It Go",
+   "ys": 0.47
+  },
+  {
+   "f": "love-collection/tclc-final-0",
+   "cx": 0.5,
+   "yn": 0.171,
+   "ye": 0.52,
+   "sw": 0.3,
+   "n": "Feel The Love Tee, Grey",
+   "m": "Love Collection",
+   "hx": 0.52,
+   "u": "feelthelovetee",
+   "ys": 0.18
+  },
+  {
+   "f": "collection-one/img-2211",
+   "cx": 0.5,
+   "yn": 0.383,
+   "ye": 1,
+   "sw": 0.62,
+   "n": "Too x Cute Long Sleeve Shirt",
+   "m": "Collection One",
+   "u": "blacktooxcutelongsleeveshirt",
+   "ys": 0.4
+  },
+  {
+   "f": "love-collection/tclc-final-17",
+   "cx": 0.51,
+   "yn": 0.202,
+   "ye": 0.44,
+   "sw": 0.25,
+   "n": "Black Muscle Tank Top",
+   "m": "Love Collection",
+   "hx": 0.523,
+   "u": "black-muscle-tank-top",
+   "ys": 0.21
+  },
+  {
+   "f": "collection-one/img-2040",
+   "cx": 0.5,
+   "yn": 0.363,
+   "ye": 1,
+   "sw": 0.62,
+   "n": "Photo Crewneck, Black",
+   "m": "Collection One",
+   "ys": 0.38
+  },
+  {
+   "f": "let-it-go/final-chris-insta",
+   "cx": 0.46,
+   "yn": 0.479,
+   "ye": 0.88,
+   "sw": 0.66,
+   "n": "Let It Go Tee, White",
+   "m": "Let It Go",
+   "ys": 0.5
+  },
+  {
+   "f": "collection-one/img-1857",
+   "cx": 0.5,
+   "yn": 0.449,
+   "ye": 1,
+   "sw": 0.78,
+   "n": "Find Your Dreams Hoodie, Black",
+   "m": "Collection One",
+   "ys": 0.47
+  },
+  {
+   "f": "love-collection/tclc-final-12",
+   "cx": 0.5,
+   "yn": 0.161,
+   "ye": 0.52,
+   "sw": 0.29,
+   "n": "Love is Infinite Mohair Mock Neck",
+   "m": "Love Collection",
+   "u": "mohair-mock-neck",
+   "ys": 0.17
+  },
+  {
+   "f": "collection-one/img-2120",
+   "cx": 0.52,
+   "yn": 0.383,
+   "ye": 1,
+   "sw": 0.62,
+   "n": "Photo Crewneck, Grey",
+   "m": "Collection One",
+   "ys": 0.4
+  }
+ ],
+ "bot": [
+  {
+   "f": "love-collection/tclc-final-3",
+   "cx": 0.5,
+   "yw": 0.49,
+   "sw": 0.27,
+   "n": "Wide Leg Cargo Pants",
+   "m": "Love Collection",
+   "u": "cargo-pants"
+  },
+  {
+   "f": "love-collection/tclc-final-5",
+   "cx": 0.491,
+   "yw": 0.41,
+   "sw": 0.27,
+   "n": "Green pleated skirt",
+   "m": "Styling, Love Collection shoot"
+  },
+  {
+   "f": "love-collection/tclc-final-14",
+   "cx": 0.555,
+   "yw": 0.5,
+   "sw": 0.28,
+   "n": "Light wash jeans",
+   "m": "Styling, Love Collection shoot"
+  },
+  {
+   "f": "love-collection/tclc-final-0",
+   "cx": 0.52,
+   "yw": 0.52,
+   "sw": 0.3,
+   "n": "Wide Leg Cargo Pants",
+   "m": "Love Collection",
+   "u": "cargo-pants"
+  },
+  {
+   "f": "love-collection/tclc-final-18",
+   "cx": 0.509,
+   "yw": 0.42,
+   "sw": 0.25,
+   "n": "Denim midi skirt",
+   "m": "Styling, Love Collection shoot"
+  },
+  {
+   "f": "love-collection/tclc-final-20",
+   "cx": 0.554,
+   "yw": 0.46,
+   "sw": 0.26,
+   "n": "Black stitched pants",
+   "m": "Styling, Love Collection shoot"
+  },
+  {
+   "f": "love-collection/tclc-final-19",
+   "cx": 0.51,
+   "yw": 0.41,
+   "sw": 0.25,
+   "n": "Wide Leg Cargo Pants",
+   "m": "Love Collection",
+   "u": "cargo-pants"
+  }
+ ]
+}

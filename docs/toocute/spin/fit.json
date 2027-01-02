@@ -1,0 +1,286 @@
+{
+"hat":[
+{
+"id":"hat-01",
+"n":"TooCute Beanie, Brown",
+"m":"Collection One",
+"w":367,
+"h":520,
+"u":311.9,
+"ax":0.4222
+},
+{
+"id":"hat-02",
+"n":"Pure Bliss Cap, Black",
+"m":"Pure Bliss",
+"w":477,
+"h":520,
+"u":306.2,
+"ax":0.4019
+},
+{
+"id":"hat-03",
+"n":"TooCute Beanie, Black",
+"m":"Collection One",
+"w":365,
+"h":520,
+"u":317.1,
+"ax":0.4104
+}
+],
+"top":[
+{
+"id":"top-01",
+"n":"Feel The Love Tee",
+"m":"Love Collection",
+"w":760,
+"h":669,
+"u":393.8,
+"ax":0.4818,
+"url":"https://www.toocutecollections.com/shop/p/feelthelovetee",
+"hx":0.4818,
+"hy":0.6369
+},
+{
+"id":"top-02",
+"n":"Love is Infinite Mohair Mock Neck",
+"m":"Love Collection",
+"w":649,
+"h":625,
+"u":425.6,
+"ax":0.3846,
+"url":"https://www.toocutecollections.com/shop/p/mohair-mock-neck",
+"hx":0.4431,
+"hy":1
+},
+{
+"id":"top-03",
+"n":"Find Your Dreams Hoodie, Red",
+"m":"Collection One",
+"w":650,
+"h":760,
+"u":476.8,
+"ax":0.506,
+"hx":0.506,
+"hy":1
+},
+{
+"id":"top-04",
+"n":"Feeling is Healing Crewneck",
+"m":"Love Collection",
+"w":519,
+"h":511,
+"u":410.4,
+"ax":0.5846,
+"url":"https://www.toocutecollections.com/shop/p/feeling-is-healing-crewneck",
+"hx":0.5846,
+"hy":1
+},
+{
+"id":"top-05",
+"n":"Navy Self Care Hoodie",
+"m":"Self Care Hoodies",
+"w":760,
+"h":712,
+"u":493.3,
+"ax":0.3829,
+"url":"https://www.toocutecollections.com/shop/p/navyselfcarehoodie",
+"hx":0.437,
+"hy":0.98
+},
+{
+"id":"top-06",
+"n":"Cream Muscle Tank Top",
+"m":"Love Collection",
+"w":489,
+"h":448,
+"u":380.0,
+"ax":0.4417,
+"url":"https://www.toocutecollections.com/shop/p/cream-muscle-tank-top",
+"hx":0.4666,
+"hy":0.8817
+},
+{
+"id":"top-07",
+"n":"Beauty Lies Within Tee, Black",
+"m":"Collection One",
+"w":685,
+"h":760,
+"u":569.5,
+"ax":0.408,
+"hx":0.408,
+"hy":1
+},
+{
+"id":"top-08",
+"n":"Let It Go Tee, Pink",
+"m":"Let It Go",
+"w":760,
+"h":439,
+"u":508.0,
+"ax":0.4799,
+"hx":0.4799,
+"hy":1
+},
+{
+"id":"top-09",
+"n":"Feel The Love Tee, Grey",
+"m":"Love Collection",
+"w":696,
+"h":703,
+"u":456.0,
+"ax":0.4885,
+"url":"https://www.toocutecollections.com/shop/p/feelthelovetee",
+"hx":0.5322,
+"hy":0.9431
+},
+{
+"id":"top-10",
+"n":"Too x Cute Long Sleeve Shirt",
+"m":"Collection One",
+"w":562,
+"h":760,
+"u":509.0,
+"ax":0.4615,
+"url":"https://www.toocutecollections.com/shop/p/blacktooxcutelongsleeveshirt",
+"hx":0.4615,
+"hy":1
+},
+{
+"id":"top-11",
+"n":"Black Muscle Tank Top",
+"m":"Love Collection",
+"w":760,
+"h":520,
+"u":327.4,
+"ax":0.4832,
+"url":"https://www.toocutecollections.com/shop/p/black-muscle-tank-top",
+"hx":0.5056,
+"hy":0.749
+},
+{
+"id":"top-12",
+"n":"Photo Crewneck, Black",
+"m":"Collection One",
+"w":577,
+"h":760,
+"u":493.0,
+"ax":0.4463,
+"hx":0.4463,
+"hy":1
+},
+{
+"id":"top-13",
+"n":"Let It Go Tee, White",
+"m":"Let It Go",
+"w":760,
+"h":437,
+"u":524.4,
+"ax":0.4355,
+"hx":0.4355,
+"hy":0.9114
+},
+{
+"id":"top-14",
+"n":"Find Your Dreams Hoodie, Black",
+"m":"Collection One",
+"w":760,
+"h":636,
+"u":599.9,
+"ax":0.506,
+"hx":0.506,
+"hy":1
+},
+{
+"id":"top-15",
+"n":"Love is Infinite Mohair Mock Neck",
+"m":"Love Collection",
+"w":444,
+"h":682,
+"u":440.8,
+"ax":0.473,
+"url":"https://www.toocutecollections.com/shop/p/mohair-mock-neck",
+"hx":0.473,
+"hy":1
+},
+{
+"id":"top-16",
+"n":"Photo Crewneck, Grey",
+"m":"Collection One",
+"w":572,
+"h":760,
+"u":509.0,
+"ax":0.3677,
+"hx":0.3677,
+"hy":1
+}
+],
+"bot":[
+{
+"id":"bot-01",
+"n":"Wide Leg Cargo Pants",
+"m":"Love Collection",
+"w":466,
+"h":900,
+"u":406.3,
+"ax":0.4143,
+"url":"https://www.toocutecollections.com/shop/p/cargo-pants"
+},
+{
+"id":"bot-02",
+"n":"Green pleated skirt",
+"m":"Styling, Love Collection shoot",
+"w":406,
+"h":900,
+"u":331.9,
+"ax":0.5623
+},
+{
+"id":"bot-03",
+"n":"Light wash jeans",
+"m":"Styling, Love Collection shoot",
+"w":684,
+"h":900,
+"u":425.1,
+"ax":0.6376
+},
+{
+"id":"bot-04",
+"n":"Wide Leg Cargo Pants",
+"m":"Love Collection",
+"w":613,
+"h":871,
+"u":456.0,
+"ax":0.5423,
+"url":"https://www.toocutecollections.com/shop/p/cargo-pants"
+},
+{
+"id":"bot-05",
+"n":"Denim midi skirt",
+"m":"Styling, Love Collection shoot",
+"w":378,
+"h":900,
+"u":337.9,
+"ax":0.5051
+},
+{
+"id":"bot-06",
+"n":"Black stitched pants",
+"m":"Styling, Love Collection shoot",
+"w":519,
+"h":900,
+"u":390.9,
+"ax":0.608
+},
+{
+"id":"bot-07",
+"n":"Wide Leg Cargo Pants",
+"m":"Love Collection",
+"w":552,
+"h":900,
+"u":346.5,
+"ax":0.5438,
+"url":"https://www.toocutecollections.com/shop/p/cargo-pants"
+}
+]
+}
